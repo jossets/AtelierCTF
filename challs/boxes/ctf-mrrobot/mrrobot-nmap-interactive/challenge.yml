@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-nmap-interactive
+title:
+  fr: Spawn a shell
+category: MrRobot
+points: 12
+visibility: public
+order: 330
+validation:
+  type: flag
+  flag: 04787ddef27c3dee1ee161b21670b4e4
+legacy:
+  section: MrRobot-nmap-interactive

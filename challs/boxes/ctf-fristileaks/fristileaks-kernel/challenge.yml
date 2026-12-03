@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-kernel
+title:
+  fr: Version du kernel
+category: Fristileaks
+points: 5
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: 2.6.32
+legacy:
+  section: Fristileaks-kernel

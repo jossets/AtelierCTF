@@ -1,0 +1,13 @@
+id: ctf-demo-ssh-challenge-1
+title:
+  fr: Pas moins
+category: Ssh
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_ssh
+box: ctf-demo-ssh
+legacy:
+  section: Challenge_1

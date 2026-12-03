@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkinstall
+title:
+  fr: Installation
+category: TrainingELK
+points: 1
+visibility: public
+order: 80
+validation:
+  type: none
+legacy:
+  section: TrainingELKInstall

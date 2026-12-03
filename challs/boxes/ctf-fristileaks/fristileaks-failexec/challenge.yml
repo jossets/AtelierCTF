@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-failexec
+title:
+  fr: failexec
+category: Fristileaks
+points: 5
+visibility: public
+order: 130
+validation:
+  type: flag
+  flag: errors
+legacy:
+  section: Fristileaks-failexec

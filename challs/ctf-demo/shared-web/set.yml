@@ -1,0 +1,7 @@
+id: ctf-demo-shared-web
+theme: Demo
+category: Shared web
+label: Serveur web nginx partagé
+shared: true
+legacy:
+  cfg: ctf-demo/shared-web/challenges.cfg

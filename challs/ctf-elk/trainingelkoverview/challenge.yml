@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkoverview
+title:
+  fr: ELK
+category: TrainingELK
+points: 0
+visibility: public
+order: 10
+validation:
+  type: none
+legacy:
+  section: TrainingELKOverview

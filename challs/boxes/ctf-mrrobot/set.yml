@@ -1,0 +1,9 @@
+# Pas de box/boxes : VM VMware partagée (pas une instance Docker par étudiant), lancée à la main sur l'hôte
+# yoloctf.org. Les étudiants l'atteignent depuis leur propre Kali, sur un réseau host dédié ; la plateforme ne
+# sert qu'à soumettre les flags (décision du 2026-12-03, voir challs/boxes/README.md).
+id: ctf-mrrobot
+theme: Boxes
+category: MrRobot
+label: MrRobot
+legacy:
+  cfg: ctf-mrrobot/challenges.cfg

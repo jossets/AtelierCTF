@@ -1,0 +1,13 @@
+Plutot que d'utiliser hydra ou burp, lançons un post à la main avec curl.
+Perso je sauve la commande dans un fichier et c'est plus facile de la modifier...
+````
+curl -d param1=val -d param2=val -d rememberme=false -d wp-submit=Log+In -d redirect_to=http://mrrobot/wp-admin -d testcookie=1 http://mrrobot/wp-login.php
+````
+Regardons la réponse...
+````
+...
+ERROR: XXXXX are blocked or not supported by your browser.
+...
+````
+
+Le flag est la valeur de XXXX.

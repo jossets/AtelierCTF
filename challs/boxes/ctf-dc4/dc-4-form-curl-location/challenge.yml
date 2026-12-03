@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-form-curl-location
+title:
+  fr: 'Formulaire HTML : Curl Redirect'
+category: DC-4
+points: 5
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: login.php
+legacy:
+  section: DC-4-form-curl_location

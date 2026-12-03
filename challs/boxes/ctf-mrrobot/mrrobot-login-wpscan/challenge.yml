@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-login-wpscan
+title:
+  fr: Login - WPScan
+category: MrRobot
+points: 12
+visibility: public
+order: 220
+validation:
+  type: flag
+  flag: '5750'
+legacy:
+  section: MrRobot-login-wpscan

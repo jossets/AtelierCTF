@@ -1,0 +1,13 @@
+id: ctf-supervision-conformite-01
+title:
+  fr: Conformité
+category: Supervision
+points: 1
+visibility: public
+order: 20
+validation:
+  type: none
+files:
+- conformite.pdf
+legacy:
+  section: Conformite-01

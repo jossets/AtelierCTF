@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-05
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 70
+validation:
+  type: qcm
+  choices:
+  - text: Est soumise à des obligations renforcées
+    correct: true
+  - text: Peut inclure des secteurs comme l’énergie ou la santé
+    correct: true
+  - text: Correspond uniquement à des entreprises de plus de 5000 employés
+    correct: false
+legacy:
+  section: QCM-Conformite-05

@@ -1,0 +1,6 @@
+id: ctf-supervision
+theme: BUT3
+category: Supervision
+label: Supervision de la sécurité
+legacy:
+  cfg: ctf-supervision/challenges.cfg

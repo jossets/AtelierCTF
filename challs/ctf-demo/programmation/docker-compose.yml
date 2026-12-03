@@ -1,0 +1,10 @@
+#
+#
+#
+version: '3'
+
+services:
+  demo-programmation:
+    build: build/.
+    image: ctf-demo-programmation
+

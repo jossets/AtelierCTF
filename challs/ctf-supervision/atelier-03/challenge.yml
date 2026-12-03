@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-03
+title:
+  fr: logs
+category: Supervision
+points: 1
+visibility: public
+order: 160
+validation:
+  type: none
+legacy:
+  section: Atelier-03

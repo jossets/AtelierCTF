@@ -1,0 +1,79 @@
+{% if data.event %}
+<p class="muted">{{ data.event.name }} · mode {{ data.event.mode }} · {{ {"upcoming": "à venir", "running": "en cours", "ended": "terminé"}[data.event.state] }}
+  · du {{ data.event.starts_at.strftime("%d/%m %H:%M") }} au {{ data.event.ends_at.strftime("%d/%m %H:%M") }} (UTC)
+  · <a href="/api/teacher/events/{{ data.event.id }}/export.csv">export CSV</a></p>
+{% endif %}
+<div class="stats">
+  <div><strong>{{ data.people }}</strong>inscrits</div>
+  <div><strong>{{ data.active_people }}</strong>ont répondu</div>
+  <div><strong>{{ data.instances }}</strong>instances actives</div>
+  {% for h in data.hosts %}<div><strong>{{ h.active }}</strong>sur {{ h.name }}</div>{% endfor %}
+  <div><strong class="{{ 'alert' if data.alerts }}">{{ data.alerts | length }}</strong>alertes de partage</div>
+</div>
+
+{% if data.alerts %}
+<h2 class="alert">Partage de flag</h2>
+<table class="list">
+  {% for a in data.alerts %}
+  <tr><td>{{ a.at.strftime("%d/%m %H:%M:%S") }}</td><td><strong>{{ a.name }}</strong> a soumis le flag de <strong>{{ a.from }}</strong></td><td>{{ a.challenge }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<div class="grid2">
+  <section>
+    <h2>Score dans le temps</h2>
+    {% if data.chart %}
+    <svg class="chart" viewBox="0 0 {{ data.chart.w }} {{ data.chart.h }}" preserveAspectRatio="none" role="img"
+         aria-label="Points cumulés : {{ data.chart.max }}">
+      <polyline points="{{ data.chart.points }}"/>
+    </svg>
+    <p class="muted">{{ data.chart.max }} points cumulés · {{ data.chart.start.strftime("%d/%m %H:%M") }} → {{ data.chart.end.strftime("%d/%m %H:%M") }} (UTC)</p>
+    {% else %}<p class="muted">Aucun point pour l'instant.</p>{% endif %}
+  </section>
+  <section>
+    <h2>Tentatives ratées récentes</h2>
+    <table class="list">
+      {% for f in data.failures %}
+      <tr><td>{{ f.at.strftime("%H:%M:%S") }}</td><td>{{ f.name }}</td><td>{{ f.challenge }}</td><td><code>{{ f.answer }}</code></td></tr>
+      {% else %}<tr><td class="muted">Aucune.</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+
+{% if data.quizzes %}
+<h2>Questionnaires chronométrés</h2>
+<table class="list">
+  <tr><th>Étudiant</th><th>Questionnaire</th><th>État</th><th>Démarré</th><th>Temps restant / validé</th></tr>
+  {% for q in data.quizzes %}
+  <tr><td>{{ q.name }}</td><td>{{ q.set }}</td>
+    <td>{{ {"started": "en cours", "submitted": "validé", "auto_submitted": "validé (fin du temps)"}[q.state] }}</td>
+    <td>{{ q.started_at.strftime("%H:%M:%S") }}</td>
+    <td>{% if q.remaining is not none %}{{ q.remaining // 60 }} min {{ "%02d" % (q.remaining % 60) }} s{% else %}{{ q.submitted_at.strftime("%H:%M:%S") }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Matrice</h2>
+<p class="muted">✔ résolu · ✗n tenté n fois sans succès · · rien</p>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th class="name">Étudiant</th><th>Score</th>
+    {% for c in data.columns %}<th class="col" title="{{ c.id }} · {{ c.points }} pt · {{ c.solved }} résolu(s)">{{ c.title or c.id }}</th>{% endfor %}
+  </tr></thead>
+  <tbody>
+  {% for r in data.rows %}
+  <tr><th class="name" title="{{ r.email }}">{{ r.name }}</th><td>{{ r.score }}</td>
+    {% for c in r.cells %}
+      {% if c.state == "solved" %}<td class="solved" title="{{ c.at.strftime('%d/%m %H:%M:%S') }} · {{ c.attempts }} essai(s)">✔</td>
+      {% elif c.state == "tried" %}<td class="tried" title="dernier essai {{ c.at.strftime('%d/%m %H:%M:%S') }}">✗{{ c.attempts }}</td>
+      {% else %}<td class="none">·</td>{% endif %}
+    {% endfor %}
+  </tr>
+  {% else %}
+  <tr><td colspan="{{ data.columns | length + 2 }}" class="muted">Aucun inscrit.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">Mis à jour à {{ data.generated_at.strftime("%H:%M:%S") }} (UTC).</p>

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier-web"
+version = "0.1.0"
+description = "AtelierCTF - serveur web de la plateforme de formation"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "sqlalchemy>=2.0.30,<2.1",
+    "alembic>=1.13,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.5,<3",
+    "pyyaml>=6,<7",
+    "argon2-cffi>=23.1,<26",
+    "jinja2>=3.1,<4",
+    "python-multipart>=0.0.18,<1",
+    "markdown-it-py>=3,<5",
+    "linkify-it-py>=2,<3",              # URL écrites en clair dans les énoncés rendues cliquables
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

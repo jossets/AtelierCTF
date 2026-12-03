@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ set.label or set.id }} – AtelierCTF{% endblock %}
+{% block main_class %}cells{% endblock %}
+{% block content %}
+{# En-tête du sujet : présentation, avancement, instances (une box sert en général à tout le sujet). #}
+<section class="cell cell-head" id="top">
+  <p class="muted crumbs">{{ set.theme or "Divers" }}</p>
+  <h1>{{ set.label or set.id }}</h1>
+  {% if event %}<p class="info">{{ event.name }} : {{ "examen" if event.mode.value == "examen" else "atelier" }} en cours,
+    jusqu'à {{ event.ends_at.strftime("%d/%m/%Y %H:%M") }} (UTC).</p>{% endif %}
+  <p class="muted">{{ done }}/{{ cells | length }} {{ "traité" if exam else "résolu" }}{{ "s" if done > 1 }} ·
+    {{ total_points }} point{{ "s" if total_points > 1 }}</p>
+  {% if intro %}<div class="statement">{{ intro | safe }}</div>{% endif %}
+
+  {% for b in boxes %}
+  <div class="box-panel">
+    <h2>Instance{% if boxes | length > 1 %} <code>{{ b.plan.box }}</code>{% endif %}</h2>
+    {% if b.instance %}
+      {% with inst = b.instance, back = "/sets/" ~ (set.id | urlencode) %}{% include "_instance.html" %}{% endwith %}
+    {% elif not agent_enabled %}
+      <p class="muted">Les instances ne sont pas activées sur cette plateforme.</p>
+    {% elif b.plan.shared %}
+      <p class="muted">Instance partagée, démarrée par l'enseignant.</p>
+    {% else %}
+      <form method="post" action="/c/{{ b.challenge_id | urlencode }}/instance" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="/sets/{{ set.id | urlencode }}">
+        <button type="submit">Lancer l'instance</button>
+        <span class="muted">durée de vie {{ b.plan.ttl // 60 }} min, prolongeable</span>
+      </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if cells | length > 1 %}
+  <nav aria-label="Challenges du sujet">
+    <ol class="toc">
+    {% for c in cells %}
+      <li><a href="#c-{{ c.ch.id | urlencode }}" class="{{ 'ok' if c.solved or c.submitted }}{{ ' lesson' if c.kind == 'none' }}">
+        <span class="num">{{ "%02d" % loop.index }}</span><span class="t">{{ c.title }}</span></a></li>
+    {% endfor %}
+    </ol>
+  </nav>
+  <div class="fold-all" data-fold-all hidden>
+    <button type="button" class="secondary small" data-fold="1">Tout replier</button>
+    <button type="button" class="secondary small" data-fold="0">Tout déplier</button>
+  </div>
+  {% endif %}
+</section>
+
+{% for c in cells %}
+<section class="cell{% if c.solved %} solved{% endif %}{% if c.kind == 'none' %} lesson{% endif %}" id="c-{{ c.ch.id | urlencode }}">
+  <header class="cell-title" data-cell-toggle>
+    <h2><button type="button" class="cell-toggle" aria-expanded="true" aria-controls="b-{{ loop.index }}"
+                title="Replier / déplier"><span class="num">{{ "%02d" % loop.index }}</span>{{ c.title }}</button></h2>
+    {% if c.kind == "none" %}<span class="tag lesson">cours</span>
+    {% else %}<span class="pts">{{ c.ch.points }} pt</span>{% endif %}
+    {% if c.max_attempts %}<span class="muted">{{ c.attempts }}/{{ c.max_attempts }} essai{{ "s" if c.max_attempts > 1 }}</span>{% endif %}
+    {% if c.solved %}<span class="tag ok">résolu</span>{% elif c.submitted %}<span class="tag">soumis</span>{% endif %}
+    <a class="permalink" href="/c/{{ c.ch.id | urlencode }}" title="Ouvrir seul" aria-label="Ouvrir {{ c.title }} seul">↗</a>
+    {% if user.role.value == "teacher" %}
+    <a class="permalink" href="/teacher/challs/edit?path={{ (c.ch.path ~ '/challenge.yml') | urlencode }}"
+       title="Éditer ce challenge" aria-label="Éditer {{ c.title }}">✎</a>
+    {% endif %}
+  </header>
+  <div class="cell-body" id="b-{{ loop.index }}">
+  {% with back = "set" %}{% include "_challenge_body.html" %}{% endwith %}
+  </div>
+</section>
+{% else %}
+<p class="muted">Ce sujet ne contient aucun challenge visible.</p>
+{% endfor %}
+{% endblock %}

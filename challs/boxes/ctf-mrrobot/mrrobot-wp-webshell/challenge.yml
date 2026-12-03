@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-wp-webshell
+title:
+  fr: Wordpress - Webshell
+category: MrRobot
+points: 12
+visibility: public
+order: 240
+validation:
+  type: flag
+  flag: daemon
+legacy:
+  section: MrRobot-wp-webshell

@@ -1,0 +1,15 @@
+id: ctf-mrrobot-mrrobot-login-post-login
+title:
+  fr: Login - Curl Login error
+category: MrRobot
+points: 5
+visibility: public
+order: 190
+validation:
+  type: flag
+  flag:
+  - elliot
+  - Elliot
+  - ELLIOT
+legacy:
+  section: MrRobot-login-post-login

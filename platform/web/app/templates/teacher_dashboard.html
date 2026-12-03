@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord – AtelierCTF{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<h1>Tableau de bord</h1>
+<form method="get" action="/teacher/dashboard" class="filters">
+  <label>Event
+    <select name="event_id"><option value="">Hors event</option>
+    {% for e in events %}<option value="{{ e.id }}" {% if e.id == event_id %}selected{% endif %}>{{ e.name }} ({{ e.mode.value }}, {{ e.starts_at.strftime("%d/%m/%Y") }})</option>{% endfor %}
+    </select></label>
+  <label>Classe
+    <select name="class_id"><option value="">Toutes</option>
+    {% for c in classes %}<option value="{{ c.id }}" {% if c.id == class_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select></label>
+  <button type="submit">Afficher</button>
+</form>
+{% if data is none %}
+  <p class="muted">Choisissez un event ou une classe. Hors event, il faut une classe.</p>
+{% else %}
+  <p class="live-status" data-live-status>chargement…</p>
+  <div data-live-fragment="/teacher/dashboard/fragment?{{ query }}" data-live-stream="/teacher/dashboard/stream?{{ query }}">
+  {% include "_dashboard.html" %}
+  </div>
+  {% endif %}
+{% endblock %}

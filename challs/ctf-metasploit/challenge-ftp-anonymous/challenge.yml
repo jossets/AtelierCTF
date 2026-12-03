@@ -1,0 +1,15 @@
+id: ctf-metasploit-ftp-anonymous
+title: { fr: "Accès FTP anonyme", en: "Anonymous FTP access" }
+category: TrainingMetasploit
+points: 10
+visibility: public
+order: 40
+validation:
+  type: flag
+  dynamic: true
+  prefix: ESNA_metasploit_ftp_anon_
+  max_attempts: null
+hints:
+  - { fr: "`auxiliary/scanner/ftp/ftp_anonymous` confirme l'accès anonyme. Un client FTP classique (`ftp`, le module `ftp` de msfconsole, ou votre navigateur de fichiers) télécharge ensuite ce qu'il trouve.",
+      en: "`auxiliary/scanner/ftp/ftp_anonymous` confirms anonymous access. A regular FTP client (`ftp`, msfconsole's `ftp` module, or your file browser) then downloads what it finds." }
+box: ctf-metasploit

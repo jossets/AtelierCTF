@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-fristigod
+title:
+  fr: Fristigod
+category: Fristileaks
+points: 5
+visibility: public
+order: 230
+validation:
+  type: flag
+  flag: .secret_admin_stuff
+legacy:
+  section: Fristileaks-fristigod

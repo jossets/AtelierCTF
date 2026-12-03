@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}À propos – AtelierCTF{% endblock %}
+{% block main_class %}cells{% endblock %}
+{% block content %}
+<section class="cell">
+<h1>À propos</h1>
+<p>AtelierCTF est une plateforme pédagogique de <strong>CTF</strong> (<em>Capture The Flag</em>) : des exercices de
+  sécurité informatique où l'on cherche un « flag », une chaîne secrète qui prouve que l'on a résolu le problème.</p>
+<p>Elle fait suite à l'atelier <a href="https://github.com/monpremierctf/mon_premier_ctf" rel="noopener">mon_premier_ctf</a>,
+  conçu pour faire découvrir les CTF à des grands débutants, en cours, en atelier ou lors d'un CTF de fin d'année.</p>
+
+<h2>Fonctionnement</h2>
+<ul>
+  <li>Les challenges sont regroupés par thème et par sujet (colonne de gauche). Chaque sujet présente ses challenges les
+    uns sous les autres.</li>
+  <li>Certains sujets fournissent une <strong>instance</strong> : des machines volontairement vulnérables, lancées pour
+    vous seul, avec une durée de vie limitée (prolongeable). Le panneau de droite indique leur fin de vie.</li>
+  <li>Le <strong>terminal</strong> est une machine Linux avec les outils du CTF, sur le même réseau que vos instances.</li>
+  <li>Les messages de vos enseignants s'affichent aussi dans le panneau de droite.</li>
+</ul>
+
+<h2>Règles</h2>
+<ul>
+  <li>N'attaquez que les instances fournies par la plateforme, jamais la plateforme elle-même ni d'autres machines.</li>
+  <li>Ne partagez pas les flags : ils peuvent être personnels, et les partages se voient.</li>
+</ul>
+</section>
+{% endblock %}

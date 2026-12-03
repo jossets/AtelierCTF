@@ -1,0 +1,15 @@
+id: ctf-demo-programmation
+theme: Demo
+category: Programmation
+label: Programmation
+box: ctf-demo-programmation
+boxes:
+  ctf-demo-programmation:
+    services:
+      main:
+        image: ctf-demo-programmation
+        http:
+          port: 80
+          route: path
+legacy:
+  cfg: ctf-demo/programmation/challenges.cfg

@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-10
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 120
+validation:
+  type: qcm
+  choices:
+  - text: Doit maintenir un processus d'amélioration continue
+    correct: true
+  - text: Est automatiquement conforme au RGPD
+    correct: false
+  - text: Est auditée régulièrement pour conserver sa certification
+    correct: true
+legacy:
+  section: QCM-Conformite-10

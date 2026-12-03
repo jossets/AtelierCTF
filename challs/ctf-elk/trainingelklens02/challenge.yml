@@ -1,0 +1,30 @@
+id: ctf-elk-trainingelklens02
+title:
+  fr: Lens 2
+category: TrainingELK
+points: 1
+visibility: public
+order: 140
+validation:
+  type: qcm
+  choices:
+  - text: Tabular
+    correct: true
+  - text: Bar
+    correct: true
+  - text: Goal and single value
+    correct: true
+  - text: Line and area
+    correct: true
+  - text: Magnitude
+    correct: true
+  - text: Horizontal
+    correct: false
+  - text: Map
+    correct: true
+  - text: Barcharts
+    correct: false
+  - text: Proportion
+    correct: true
+legacy:
+  section: TrainingELKLens02

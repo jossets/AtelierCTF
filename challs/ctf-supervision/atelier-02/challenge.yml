@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-02
+title:
+  fr: ports
+category: Supervision
+points: 1
+visibility: public
+order: 150
+validation:
+  type: none
+legacy:
+  section: Atelier-02

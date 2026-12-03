@@ -1,0 +1,3 @@
+Avec un tel UID, vous devriez pouvoir lire le flag en /root/ sans soucis...
+
+Le flag est le flag final.

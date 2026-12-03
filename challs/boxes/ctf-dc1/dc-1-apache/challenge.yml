@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-apache
+title:
+  fr: Apache version
+category: DC-1
+points: 5
+visibility: public
+order: 20
+validation:
+  type: flag
+  flag: 2.2.22
+legacy:
+  section: DC-1-apache

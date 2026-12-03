@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Éditer {{ path }} – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher/challs">← Challenges</a></p>
+<h1>Éditer <code>{{ path }}</code></h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<p class="muted">{% if is_new %}Nouveau fichier.{% elif state %}Ce fichier est <strong>{{ state }}</strong> par rapport à l'original.{% else %}Fichier d'origine.{% endif %}
+  {% if state %}<a href="/teacher/challs/diff?scope={{ path | urlencode }}">Voir le diff</a>{% endif %}</p>
+<form method="post" action="/teacher/challs/save" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="path" value="{{ path }}">
+  <input type="hidden" name="base" value="{{ digest }}">
+  <label>Contenu <textarea name="content" rows="28" spellcheck="false" class="code-edit" wrap="off">{{ text }}</textarea></label>
+  <div><button type="submit">Enregistrer</button> <a href="/teacher/challs">Fermer</a></div>
+  {% if path.endswith(".yml") %}<p class="muted">L'« id » ne peut pas changer. Le fichier est vérifié avant l'écriture.</p>{% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+id: ctf-demo-timer
+theme: Demo
+category: Demo-Timer
+label: Demo-Timer
+quiz:
+  duration: 800
+legacy:
+  cfg: ctf-demo/timer/challenges.cfg

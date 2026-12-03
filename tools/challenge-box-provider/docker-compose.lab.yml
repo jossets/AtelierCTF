@@ -1,0 +1,36 @@
+#
+#
+#
+version: '2'
+
+
+services:
+  challenge-box-provider:
+    image: yoloctf/challenge-box-provider
+    build: ./build/ 
+    container_name: challenge-box-provider
+    #ports:
+    #  - "9080:8080"
+    networks:
+      - webserver_webLAN
+    labels:
+      #- "traefik.enable=false"
+      - "traefik.backend=challprovider"
+      - "traefik.docker.network=webserver_webLAN"
+      - "traefik.frontend.rule=PathPrefix:/challenge-box-provider/;ReplacePathRegex: ^/challenge-box-provider/(.*) /$$1"
+      - "traefik.frontend.entryPoints=http"
+      - "traefik.frontend.headers.SSLRedirect=false"
+      - "traefik.enable=true"
+      - "traefik.port=8080"
+      - "traefik.default.protocol=http"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./challenge-box-provider.cfg:/var/challenge-box-provider/challenge-box-provider.cfg
+    privileged: true
+    command: /sbin/challenge-box-provider
+    env_file:
+    - .env
+
+networks:
+  webserver_webLAN:
+    external: true

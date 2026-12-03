@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-drupal
+title:
+  fr: Drupal
+category: DC-1
+points: 5
+visibility: public
+order: 40
+validation:
+  type: flag
+  flag: '7'
+legacy:
+  section: DC-1-drupal

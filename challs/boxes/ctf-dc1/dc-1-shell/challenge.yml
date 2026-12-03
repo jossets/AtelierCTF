@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-shell
+title:
+  fr: Flag1
+category: DC-1
+points: 5
+visibility: public
+order: 90
+validation:
+  type: flag
+  flag: Every
+legacy:
+  section: DC-1-shell

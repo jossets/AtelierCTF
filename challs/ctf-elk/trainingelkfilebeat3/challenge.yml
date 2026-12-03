@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkfilebeat3
+title:
+  fr: ELK Filebeat Dataview
+category: TrainingELK
+points: 1
+visibility: public
+order: 210
+validation:
+  type: none
+legacy:
+  section: TrainingELKFilebeat3

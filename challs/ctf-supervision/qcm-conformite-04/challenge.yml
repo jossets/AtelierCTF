@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-04
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 60
+validation:
+  type: qcm
+  choices:
+  - text: Définit un système de management de la sécurité de l'information (SMSI)
+    correct: true
+  - text: Est obligatoire pour les entreprises de plus de 250 salariés
+    correct: false
+  - text: Inclut des contrôles liés à la journalisation et à la surveillance
+    correct: true
+legacy:
+  section: QCM-Conformite-04

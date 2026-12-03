@@ -1,0 +1,13 @@
+id: ctf-demo-programmation-demo-prog-03
+title:
+  fr: Multiplier
+category: Programmation
+points: 10
+visibility: public
+order: 30
+validation:
+  type: flag
+  flag: ESNA_demo_python_mul
+box: ctf-demo-programmation
+legacy:
+  section: demo-prog-03

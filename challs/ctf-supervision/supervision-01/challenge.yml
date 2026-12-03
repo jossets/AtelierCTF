@@ -1,0 +1,13 @@
+id: ctf-supervision-supervision-01
+title:
+  fr: Supervision
+category: Supervision
+points: 1
+visibility: public
+order: 10
+validation:
+  type: none
+files:
+- supervision.pdf
+legacy:
+  section: Supervision-01

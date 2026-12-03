@@ -1,0 +1,81 @@
+Sat Aug 10 09:05:42 2013 OpenVPN 2.3.2 mips-openwrt-linux-gnu [SSL (OpenSSL)] [LZO] [EPOLL] [MH] [IPv6] built on Aug  7 2013
+Sat Aug 10 09:05:42 2013 WARNING: No server certificate verification method has been enabled.  See http://openvpn.net/howto.html#mitm for more info.
+Sat Aug 10 09:05:42 2013 Socket Buffers: R=[163840->131072] S=[163840->131072]
+Sat Aug 10 09:05:42 2013 UDPv4 link local (bound): [undef]
+Sat Aug 10 09:05:42 2013 UDPv4 link remote: [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:05:42 2013 TLS: Initial packet from [AF_INET]xx.xx.xx.xx:1194, sid=64a40b67 089afae5
+Sat Aug 10 09:05:42 2013 VERIFY OK: depth=1, C=US, ST=CA, ...
+Sat Aug 10 09:05:42 2013 VERIFY OK: depth=0, C=CN, ST=BJ, ...
+Sat Aug 10 09:05:48 2013 Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:05:48 2013 Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:05:48 2013 Data Channel Decrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:05:48 2013 Data Channel Decrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:05:48 2013 Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 1024 bit RSA
+Sat Aug 10 09:05:48 2013 [server] Peer Connection Initiated with [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:05:51 2013 SENT CONTROL [server]: 'PUSH_REQUEST' (status=1)
+Sat Aug 10 09:05:51 2013 PUSH: Received control message: 'PUSH_REPLY,route 10.8.0.0 255.255.255.0,redirect-gateway,dhcp-option DNS 4.2.2.1,dhcp-option DNS 4.2.2.2,route 10.8.0.1,topology net30,ping 10,ping-restart 60,ifconfig 10.8.0.6 10.8.0.5'
+Sat Aug 10 09:05:51 2013 OPTIONS IMPORT: timers and/or timeouts modified
+Sat Aug 10 09:05:51 2013 OPTIONS IMPORT: --ifconfig/up options modified
+Sat Aug 10 09:05:51 2013 OPTIONS IMPORT: route options modified
+Sat Aug 10 09:05:51 2013 OPTIONS IMPORT: --ip-win32 and/or --dhcp-option options modified
+
+
+Sat Aug 10 09:06:59 2013 TUN/TAP device tun0 opened
+Sat Aug 10 09:06:59 2013 TUN/TAP TX queue length set to 100
+Sat Aug 10 09:06:59 2013 do_ifconfig, tt->ipv6=0, tt->did_ifconfig_ipv6_setup=0
+Sat Aug 10 09:06:59 2013 /sbin/ifconfig tun0 10.8.0.6 pointopoint 10.8.0.5 mtu 1500
+Sat Aug 10 09:06:59 2013 [server] Inactivity timeout (--ping-restart), restarting
+Sat Aug 10 09:06:59 2013 Closing TUN/TAP interface
+Sat Aug 10 09:06:59 2013 /sbin/ifconfig tun0 0.0.0.0
+Sat Aug 10 09:06:59 2013 SIGUSR1[soft,ping-restart] received, process restarting
+Sat Aug 10 09:06:59 2013 Restart pause, 2 second(s)
+Sat Aug 10 09:07:01 2013 WARNING: No server certificate verification method has been enabled.  See http://openvpn.net/howto.html#mitm for more info.
+Sat Aug 10 09:07:01 2013 Socket Buffers: R=[163840->131072] S=[163840->131072]
+Sat Aug 10 09:07:01 2013 UDPv4 link local (bound): [undef]
+Sat Aug 10 09:07:01 2013 UDPv4 link remote: [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:07:01 2013 TLS: Initial packet from [AF_INET]xx.xx.xx.xx:1194, sid=ea8b71e9 4d62dc19
+Sat Aug 10 09:07:02 2013 VERIFY OK: depth=1, C=US, ST=CA, ...
+Sat Aug 10 09:07:02 2013 VERIFY OK: depth=0, C=CN, ST=BJ, ...
+Sat Aug 10 09:07:03 2013 Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:07:03 2013 Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:07:03 2013 Data Channel Decrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:07:03 2013 Data Channel Decrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:07:03 2013 Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 1024 bit RSA
+Sat Aug 10 09:07:03 2013 [server] Peer Connection Initiated with [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:07:05 2013 SENT CONTROL [server]: 'PUSH_REQUEST' (status=1)
+Sat Aug 10 09:07:07 2013 PUSH: Received control message: 'PUSH_REPLY,route 10.8.0.0 255.255.255.0,redirect-gateway,dhcp-option DNS 4.2.2.1,dhcp-option DNS 4.2.2.2,route 10.8.0.1,topology net30,ping 10,ping-restart 60,ifconfig 10.8.0.6 10.8.0.5'
+Sat Aug 10 09:07:07 2013 OPTIONS IMPORT: timers and/or timeouts modified
+Sat Aug 10 09:07:07 2013 OPTIONS IMPORT: --ifconfig/up options modified
+Sat Aug 10 09:07:07 2013 OPTIONS IMPORT: route options modified
+Sat Aug 10 09:07:07 2013 OPTIONS IMPORT: --ip-win32 and/or --dhcp-option options modified
+
+
+
+Sat Aug 10 09:08:15 2013 TUN/TAP device tun0 opened
+Sat Aug 10 09:08:15 2013 TUN/TAP TX queue length set to 100
+Sat Aug 10 09:08:15 2013 do_ifconfig, tt->ipv6=0, tt->did_ifconfig_ipv6_setup=0
+Sat Aug 10 09:08:15 2013 /sbin/ifconfig tun0 10.8.0.6 pointopoint 10.8.0.5 mtu 1500
+Sat Aug 10 09:08:15 2013 [server] Inactivity timeout (--ping-restart), restarting
+Sat Aug 10 09:08:15 2013 Closing TUN/TAP interface
+Sat Aug 10 09:08:15 2013 /sbin/ifconfig tun0 0.0.0.0
+Sat Aug 10 09:08:15 2013 SIGUSR1[soft,ping-restart] received, process restarting
+Sat Aug 10 09:08:15 2013 Restart pause, 2 second(s)
+Sat Aug 10 09:08:17 2013 WARNING: No server certificate verification method has been enabled.  See http://openvpn.net/howto.html#mitm for more info.
+Sat Aug 10 09:08:17 2013 Socket Buffers: R=[163840->131072] S=[163840->131072]
+Sat Aug 10 09:08:17 2013 UDPv4 link local (bound): [undef]
+Sat Aug 10 09:08:17 2013 UDPv4 link remote: [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:08:17 2013 TLS: Initial packet from [AF_INET]xx.xx.xx.xx:1194, sid=21b43e41 9201c523
+Sat Aug 10 09:08:18 2013 VERIFY OK: depth=1, C=US, ST=CA, ...
+Sat Aug 10 09:08:18 2013 VERIFY OK: depth=0, C=CN, ST=BJ, ...
+Sat Aug 10 09:08:23 2013 Data Channel Encrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:08:23 2013 Data Channel Encrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:08:23 2013 Data Channel Decrypt: Cipher 'BF-CBC' initialized with 128 bit key
+Sat Aug 10 09:08:23 2013 Data Channel Decrypt: Using 160 bit message hash 'SHA1' for HMAC authentication
+Sat Aug 10 09:08:23 2013 Control Channel: TLSv1, cipher TLSv1/SSLv3 DHE-RSA-AES256-SHA, 1024 bit RSA
+Sat Aug 10 09:08:23 2013 [server] Peer Connection Initiated with [AF_INET]xx.xx.xx.xx:1194
+Sat Aug 10 09:08:25 2013 SENT CONTROL [server]: 'PUSH_REQUEST' (status=1)
+Sat Aug 10 09:08:25 2013 PUSH: Received control message: 'PUSH_REPLY,route 10.8.0.0 255.255.255.0,redirect-gateway,dhcp-option DNS 4.2.2.1,dhcp-option DNS 4.2.2.2,route 10.8.0.1,topology net30,ping 10,ping-restart 60,ifconfig 10.8.0.6 10.8.0.5'
+Sat Aug 10 09:08:25 2013 OPTIONS IMPORT: timers and/or timeouts modified
+Sat Aug 10 09:08:25 2013 OPTIONS IMPORT: --ifconfig/up options modified
+Sat Aug 10 09:08:25 2013 OPTIONS IMPORT: route options modified
+Sat Aug 10 09:08:25 2013 OPTIONS IMPORT: --ip-win32 and/or --dhcp-option options modified

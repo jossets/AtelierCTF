@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-apache
+title:
+  fr: Apache version
+category: Fristileaks
+points: 5
+visibility: public
+order: 30
+validation:
+  type: flag
+  flag: 2.2.15
+legacy:
+  section: Fristileaks-apache

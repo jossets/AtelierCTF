@@ -1,0 +1,18 @@
+id: ctf-elk-trainingelkvocabulaire1
+title:
+  fr: Presentation 1
+category: TrainingELK
+points: 1
+visibility: public
+order: 50
+validation:
+  type: qcm
+  choices:
+  - text: Application performance monitoring
+    correct: true
+  - text: Application programmable monitoring
+    correct: false
+  - text: Automatic process monitoring
+    correct: false
+legacy:
+  section: TrainingELKVocabulaire1

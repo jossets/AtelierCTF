@@ -1,0 +1,24 @@
+id: ctf-demo-text-demo-text-02
+title:
+  fr: QCM une réponse
+category: Premiers Flag
+points: 1
+visibility: public
+order: 20
+validation:
+  type: qcm
+  choices:
+  - text: admin
+    correct: false
+  - text: G6*!9
+    correct: false
+  - text: lelundi31jaiaquaponey
+    correct: true
+  - text: Robert56$
+    correct: false
+hints:
+- fr: Un mot de passe doit être difficile à deviner
+- fr: Un mot de passe doit être facile à retenir
+- fr: Un mot de passe doit faire plus de 10 caractères
+legacy:
+  section: Demo-text-02

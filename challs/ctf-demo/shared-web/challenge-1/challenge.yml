@@ -1,0 +1,12 @@
+id: ctf-demo-shared-web-challenge-1
+title:
+  fr: Web serveur
+category: Shared web
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_shared_website
+legacy:
+  section: Challenge_1

@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-31
+title:
+  fr: Splunk HTTP
+category: Supervision
+points: 1
+visibility: public
+order: 340
+validation:
+  type: none
+legacy:
+  section: Atelier-31

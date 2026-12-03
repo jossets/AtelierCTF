@@ -1,0 +1,6 @@
+id: ctf-but3-r501
+theme: BUT3
+category: R510-Audits-de-Sécurité
+label: R510-Audits-de-Sécurité
+legacy:
+  cfg: ctf-but3-R501/challenges.cfg

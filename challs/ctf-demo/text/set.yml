@@ -1,0 +1,6 @@
+id: ctf-demo-text
+theme: Demo
+category: Premiers Flag
+label: Premiers Flag
+legacy:
+  cfg: ctf-demo/text/challenges.cfg

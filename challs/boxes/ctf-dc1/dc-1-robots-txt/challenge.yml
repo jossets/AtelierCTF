@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-robots-txt
+title:
+  fr: Robots.txt
+category: DC-1
+points: 5
+visibility: public
+order: 30
+validation:
+  type: flag
+  flag: '10'
+legacy:
+  section: DC-1-robots.txt

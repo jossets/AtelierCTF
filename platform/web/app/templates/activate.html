@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ "Nouveau mot de passe" if reset else "Activation du compte" }} – AtelierCTF{% endblock %}
+{% block content %}
+<h1>{{ "Nouveau mot de passe" if reset else "Activation du compte" }}</h1>
+<p>Compte : <strong>{{ target.name }}</strong> ({{ target.email }})</p>
+<form method="post" action="/activate/{{ token | urlencode }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="email" name="username" value="{{ target.email }}" autocomplete="username" hidden readonly>
+  <label>Mot de passe (8 caractères au moins)
+    <input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password" autofocus></label>
+  <label>Confirmation <input type="password" name="password2" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <button type="submit">Enregistrer</button>
+</form>
+{% endblock %}

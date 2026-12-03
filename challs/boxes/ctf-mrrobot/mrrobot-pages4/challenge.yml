@@ -1,0 +1,16 @@
+id: ctf-mrrobot-mrrobot-pages4
+title:
+  fr: Wordpress pages 4 - content
+category: MrRobot
+points: 5
+visibility: public
+order: 130
+validation:
+  type: flag
+  flag:
+  - '100000'
+  - $100,000
+  - 100,000
+  - $100000
+legacy:
+  section: MrRobot-pages4

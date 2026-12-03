@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-07
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 90
+validation:
+  type: qcm
+  choices:
+  - text: Sont regroupés dans l'annexe A
+    correct: true
+  - text: Sont identiques à ceux de la directive NIS2
+    correct: false
+  - text: Contiennent des mesures relatives aux accès, aux journaux et à la surveillance
+    correct: true
+legacy:
+  section: QCM-Conformite-07

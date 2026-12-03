@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-home
+title:
+  fr: Home sweet home
+category: MrRobot
+points: 12
+visibility: public
+order: 290
+validation:
+  type: flag
+  flag: robot
+legacy:
+  section: MrRobot-home

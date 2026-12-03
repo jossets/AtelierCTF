@@ -1,0 +1,11 @@
+id: ctf-win-challenge-1
+title: { fr: "Windows XP", en: "Windows XP" }
+category: Windows
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: FLAG_XP_Presque_trop_facile
+legacy:
+  section: Challenge_1

@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-root
+title:
+  fr: Root
+category: Fristileaks
+points: 5
+visibility: public
+order: 260
+validation:
+  type: flag
+  flag: '0'
+legacy:
+  section: Fristileaks-root

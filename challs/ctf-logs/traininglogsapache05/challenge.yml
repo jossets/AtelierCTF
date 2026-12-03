@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsapache05
+title:
+  fr: Apache 05
+category: TrainingLogs
+points: 1
+visibility: public
+order: 70
+validation:
+  type: flag
+  flag: 403,416,500
+legacy:
+  section: TrainingLogsApache05

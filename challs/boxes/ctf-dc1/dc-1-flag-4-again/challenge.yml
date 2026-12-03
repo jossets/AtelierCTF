@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-flag-4-again
+title:
+  fr: Flag 4 again...
+category: DC-1
+points: 5
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: Can
+legacy:
+  section: DC-1-flag-4-again

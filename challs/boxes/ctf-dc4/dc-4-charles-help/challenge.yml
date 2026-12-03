@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-charles-help
+title:
+  fr: Help
+category: DC-4
+points: 5
+visibility: public
+order: 240
+validation:
+  type: flag
+  flag: -a
+legacy:
+  section: DC-4-charles-help

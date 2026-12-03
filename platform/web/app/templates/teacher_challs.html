@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Challenges – AtelierCTF{% endblock %}
+{% macro file_link(f) %}<a href="/teacher/challs/edit?path={{ f.path | urlencode }}"{% if not f.exists %} class="muted"{% endif %}>{{ f.name }}{% if not f.exists %} (créer){% endif %}</a>{% if f.state %} <span class="tag warn">{{ f.state }}</span>{% endif %}{% endmacro %}
+{% block content %}
+<p class="muted"><a href="/teacher">← Gestion</a></p>
+<h1>Challenges</h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<p class="muted">Les modifications sont écrites dans les fichiers du serveur et prises en compte tout de suite. La plateforme ne fait
+  jamais de commit : téléchargez le patch, appliquez-le sur le dépôt avec <code>git apply</code>, puis annulez les modifications locales.
+  Les images Docker, les scripts et les fichiers joints ne sont pas modifiables ici.</p>
+{% if modified %}
+<div class="card">
+  <p><strong>{{ modified }} fichier{{ "s" if modified > 1 }} modifié{{ "s" if modified > 1 }}</strong> depuis la dernière annulation.</p>
+  <form method="post" action="/teacher/challs/revert" class="inline-form" data-confirm="Annuler toutes les modifications ? Téléchargez le patch avant.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <a href="/teacher/challs/diff">Voir le diff</a> ·
+    <a href="/teacher/challs/patch">Télécharger le patch</a>
+    <button type="submit" class="secondary">Tout annuler</button>
+  </form>
+</div>
+{% endif %}
+{% for g in sets %}
+<section class="card chall">
+  <h2>{{ g.set.label or g.set.id }} {% if g.modified %}<span class="tag warn">modifié</span>{% endif %}</h2>
+  <p class="muted">{{ g.set.theme or "Divers" }} · <code>{{ g.set.path }}</code></p>
+  <p>{% for f in g.files %}{{ file_link(f) }}{% if not loop.last %} · {% endif %}{% endfor %}
+    {% if g.modified %} · <a href="/teacher/challs/diff?scope={{ g.set.path | urlencode }}">diff</a> · <a href="/teacher/challs/patch?scope={{ g.set.path | urlencode }}">patch</a>{% endif %}</p>
+  <table class="list">
+    {% for c in g.challenges %}
+    <tr><td><strong>{{ c.ch.title.get("fr") or c.ch.title.values() | first }}</strong> {% if c.modified %}<span class="tag warn">modifié</span>{% endif %}<br>
+      <span class="muted"><code>{{ c.ch.id }}</code></span></td>
+      <td>{% for f in c.files %}{{ file_link(f) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      <td>{% if c.modified %}<a href="/teacher/challs/diff?scope={{ c.ch.path | urlencode }}">diff</a> · <a href="/teacher/challs/patch?scope={{ c.ch.path | urlencode }}">patch</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% else %}<p class="muted">Aucun jeu de challenges indexé.</p>{% endfor %}
+{% endblock %}

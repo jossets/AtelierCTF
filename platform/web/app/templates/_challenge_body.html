@@ -1,0 +1,42 @@
+{# Corps d'un challenge (énoncé, fichiers, réponse, indices). c = contexte de _challenge_context ;
+   back = "set" quand il est affiché dans la page du sujet (la réponse y revient, ancrée sur la cellule). #}
+<div class="statement">{{ c.statement | safe }}</div>
+{% if c.files %}
+<p class="files">Fichiers :
+  {% for f in c.files %}<a href="/c/{{ c.ch.id | urlencode }}/files/{{ f | urlencode }}">{{ f }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{% endif %}
+
+{% if c.outcome %}
+  <p class="{{ 'info' if c.outcome.status in ('correct', 'already_solved', 'submitted') else 'error' }}" role="status">
+    {{ c.outcome.message }}{% if c.outcome.status == "correct" %} +{{ c.outcome.points }} pt{% endif %}</p>
+{% endif %}
+
+{% if c.blocked %}
+  {% if c.kind != "none" or back != "set" %}<p class="muted">{{ c.blocked }}</p>{% endif %}
+{% elif not c.solved %}
+<form method="post" action="/c/{{ c.ch.id | urlencode }}/answer{% if back == 'set' %}#c-{{ c.ch.id | urlencode }}{% endif %}" class="answer">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if back == "set" %}<input type="hidden" name="back" value="set">{% endif %}
+  {% if c.kind == "flag" %}
+    <label class="flag-field"><span class="prompt">flag&gt;</span>
+      <input name="flag" required maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Flag de « {{ c.title }} »" placeholder="votre réponse"></label>
+  {% elif c.kind == "qcm" %}
+    {% if c.question %}<p><strong>{{ c.question }}</strong></p>{% endif %}
+    <fieldset>
+      <legend class="muted">{{ "Plusieurs réponses possibles" if c.multiple else "Une seule réponse" }}</legend>
+      {% for text in c.choices %}
+      <label class="choice"><input type="{{ 'checkbox' if c.multiple else 'radio' }}" name="choice" value="{{ loop.index0 }}"
+        {% if loop.index0 in c.picked %}checked{% endif %}> {{ text }}</label>
+      {% endfor %}
+    </fieldset>
+  {% endif %}
+  {% if c.kind != "none" %}<button type="submit">Valider</button>{% endif %}
+</form>
+{% endif %}
+
+{% if c.hints %}
+<div class="hints">
+{% for h in c.hints %}<details><summary>Indice {{ loop.index }}</summary><p>{{ h }}</p></details>{% endfor %}
+</div>
+{% endif %}

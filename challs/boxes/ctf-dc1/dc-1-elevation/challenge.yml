@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-elevation
+title:
+  fr: Elevation de privilege
+category: DC-1
+points: 5
+visibility: public
+order: 110
+validation:
+  type: flag
+  flag: find
+legacy:
+  section: DC-1-elevation

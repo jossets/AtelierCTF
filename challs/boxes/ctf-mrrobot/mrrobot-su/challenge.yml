@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-su
+title:
+  fr: Su
+category: MrRobot
+points: 12
+visibility: public
+order: 310
+validation:
+  type: flag
+  flag: 822c73956184f694993bede3eb39f959
+legacy:
+  section: MrRobot-su

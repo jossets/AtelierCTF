@@ -1,0 +1,15 @@
+id: ctf-metasploit-mysql
+title: { fr: "Lire la base avec le compte trouvé", en: "Read the database with the found account" }
+category: TrainingMetasploit
+points: 15
+visibility: public
+order: 110
+validation:
+  type: flag
+  dynamic: true
+  prefix: ESNA_metasploit_mysql_
+  max_attempts: null
+hints:
+  - { fr: "Une fois le mot de passe trouvé ([challenge précédent](#c-ctf-metasploit-mysql-module)), lisez la table `boutique.secrets` : `auxiliary/admin/mysql/mysql_sql` ou un client `mariadb` depuis votre xterm, les deux fonctionnent.",
+      en: "Once you have the password ([previous challenge](#c-ctf-metasploit-mysql-module)), read the `boutique.secrets` table: `auxiliary/admin/mysql/mysql_sql` or a `mariadb` client from your xterm, either works." }
+box: ctf-metasploit

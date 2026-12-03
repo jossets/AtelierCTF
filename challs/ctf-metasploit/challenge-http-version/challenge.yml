@@ -1,0 +1,16 @@
+id: ctf-metasploit-http-version
+title: { fr: "HTTP : quel serveur ?", en: "HTTP: which server?" }
+category: TrainingMetasploit
+points: 5
+visibility: public
+order: 20
+validation:
+  type: flag
+  flag: "Apache/2.4.54"
+  max_attempts: null
+hints:
+  - { fr: "Utilisez `auxiliary/scanner/http/http_version` contre le port 80 de l'instance.",
+      en: "Use `auxiliary/scanner/http/http_version` against the instance's port 80." }
+  - { fr: "Reprenez la réponse exactement comme le module l'affiche (avec la barre `/`).",
+      en: "Copy the answer exactly as the module prints it (with the `/`)." }
+box: ctf-metasploit

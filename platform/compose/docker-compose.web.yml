@@ -1,0 +1,58 @@
+# Serveur web + PostgreSQL (docs/specs.md §10).
+# Usage : cp env.default .env  (puis remplir les valeurs)  &&  docker compose -f docker-compose.web.yml up -d --build
+# Traefik v3 viendra se brancher devant le service « web » avec l'étape « Instances ».
+
+services:
+  db:
+    image: postgres:16.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atelier
+      POSTGRES_USER: atelier
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atelier -d atelier"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+
+  web:
+    build: ../web
+    image: atelier/web:dev
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ATELIER_ENVIRONMENT: ${ATELIER_ENVIRONMENT:-dev}
+      ATELIER_SECRET_KEY: ${ATELIER_SECRET_KEY:?définir ATELIER_SECRET_KEY dans .env}
+      ATELIER_DATABASE_URL: postgresql+psycopg://atelier:${POSTGRES_PASSWORD}@db:5432/atelier
+      # Base des liens d'activation (obligatoire en prod, ex. https://ctf.exemple.org)
+      ATELIER_PUBLIC_URL: ${ATELIER_PUBLIC_URL:-}
+      ATELIER_SMTP_HOST: ${ATELIER_SMTP_HOST:-}
+      ATELIER_SMTP_PORT: ${ATELIER_SMTP_PORT:-587}
+      ATELIER_SMTP_USER: ${ATELIER_SMTP_USER:-}
+      ATELIER_SMTP_PASSWORD: ${ATELIER_SMTP_PASSWORD:-}
+      ATELIER_SMTP_FROM: ${ATELIER_SMTP_FROM:-}
+      # Agent de challenges (docker-compose.agent.yml). Vide = instances désactivées.
+      ATELIER_AGENT_URL: ${ATELIER_AGENT_URL:-http://agent:8100}
+      ATELIER_AGENT_TOKEN: ${ATELIER_AGENT_TOKEN:-}
+      ATELIER_AGENT_PUBLIC_DOMAIN: ${ATELIER_LAB_HOST:-localhost}
+    volumes:
+      - ../../challs:/srv/challs          # écriture : éditeur web (liste blanche de fichiers)
+      - ../../.edits:/srv/edits            # originaux des fichiers modifiés (diff, patch, annulation)
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [backend, control]
+
+volumes:
+  pgdata:
+
+networks:
+  backend:
+  control:            # partagé avec l'agent et Traefik ; créé par docker-compose.agent.yml
+    name: atelier-control
+    external: true

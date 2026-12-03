@@ -1,0 +1,16 @@
+id: ctf-mrrobot-mrrobot-pages
+title:
+  fr: Wordpress pages
+category: MrRobot
+points: 5
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag:
+  - 2015/11/13/auto-draft-2
+  - 2015/11/13/auto-draft-2/
+  - /2015/11/13/auto-draft-2
+  - /2015/11/13/auto-draft-2/
+legacy:
+  section: MrRobot-pages

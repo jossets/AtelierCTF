@@ -1,0 +1,15 @@
+id: ctf-demo-web-flag-dynamic
+theme: Demo
+category: Nginx_dynamic_flag
+label: Serveur web nginx
+box: ctf-demo-web-flag-dynamic
+boxes:
+  ctf-demo-web-flag-dynamic:
+    services:
+      main:
+        image: ctf-demo-web-flag-dynamic
+        http:
+          port: 80
+          route: path
+legacy:
+  cfg: ctf-demo/web-flag-dynamic/challenges.cfg

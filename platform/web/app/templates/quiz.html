@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ set.label or set.id }} – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/">← Challenges</a></p>
+<h1>{{ set.label or set.id }} <span class="tag">chronométré</span></h1>
+{% if event %}<p class="info">{{ event.name }} : {{ "examen" if exam else "atelier" }} en cours.</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="statement">{{ intro | safe }}</div>
+
+{% if attempt is none %}
+  <div class="card">
+    <p><strong>{{ count }} question{{ "s" if count > 1 }}</strong> · {{ duration // 60 }} min {% if duration % 60 %}{{ duration % 60 }} s{% endif %}</p>
+    <p class="muted">Le chronomètre démarre dès que vous cliquez, et il continue même si vous fermez la page.
+      Vos réponses sont enregistrées au fur et à mesure ; à la fin du temps, le questionnaire est validé automatiquement.
+      <strong>Une seule tentative.</strong></p>
+    <form method="post" action="/sets/{{ set.id | urlencode }}/quiz/start">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Démarrer</button>
+    </form>
+  </div>
+
+{% elif attempt.state.value == "started" %}
+  <form method="post" action="/sets/{{ set.id | urlencode }}/quiz/submit" id="quiz" class="quiz"
+        data-save="/sets/{{ set.id | urlencode }}/quiz/save" data-deadline="{{ deadline }}" data-now="{{ server_now }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <p class="timer" role="timer" aria-live="off">Temps restant : <strong data-countdown>{{ remaining // 60 }}:{{ "%02d" % (remaining % 60) }}</strong>
+      <span class="muted" data-save-status></span></p>
+    {% for q in questions %}
+    <section class="card question" id="q-{{ q.id }}">
+      <h2>{{ loop.index }}. {{ q.title }} <span class="muted">· {{ q.points }} pt</span></h2>
+      <div class="statement">{{ q.statement | safe }}</div>
+      {% if q.files %}<p class="muted">Fichiers :
+        {% for f in q.files %}<a href="/c/{{ q.id | urlencode }}/files/{{ f | urlencode }}">{{ f }}</a> {% endfor %}</p>{% endif %}
+      {% if q.kind == "qcm" %}
+        {% if q.question %}<p><strong>{{ q.question }}</strong></p>{% endif %}
+        <fieldset>
+          <legend class="muted">{{ "Plusieurs réponses possibles" if q.multiple else "Une seule réponse" }}</legend>
+          {% for text in q.choices %}
+          <label class="choice"><input type="{{ 'checkbox' if q.multiple else 'radio' }}" name="q.{{ q.id }}" value="{{ loop.index0 }}"
+            {% if loop.index0 in q.picked %}checked{% endif %}> {{ text }}</label>
+          {% endfor %}
+        </fieldset>
+      {% elif q.kind == "flag" %}
+        <label>Flag <input name="f.{{ q.id }}" value="{{ q.flag }}" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <div class="actions">
+      <button type="submit" formaction="/sets/{{ set.id | urlencode }}/quiz/save" class="secondary">Enregistrer</button>
+      <button type="submit" data-confirm="Valider définitivement le questionnaire ?">Valider le questionnaire</button>
+    </div>
+  </form>
+  <script src="{{ static("quiz.js") }}" defer></script>
+
+{% else %}
+  <p class="info" role="status">Questionnaire {{ "validé automatiquement à la fin du temps" if attempt.state.value == "auto_submitted" else "validé" }}
+    le {{ attempt.submitted_at.strftime("%d/%m/%Y à %H:%M:%S") }} (UTC).</p>
+  {% if exam %}
+    <p>Vos réponses ont été soumises. Les résultats seront communiqués après l'examen.</p>
+  {% else %}
+    <p>Score : <strong>{{ score }}</strong> point{{ "s" if score > 1 }}</p>
+    <table class="list">
+      {% for r in review %}
+      <tr><td>{% if r.correct %}✔{% elif r.answered %}✗{% else %}–{% endif %}</td>
+          <td>{{ r.title }}</td><td class="muted">{{ r.answer if r.answered else "sans réponse" }}</td>
+          <td class="num">{{ r.points if r.correct else 0 }}/{{ r.points }} pt</td></tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endif %}
+{% endblock %}

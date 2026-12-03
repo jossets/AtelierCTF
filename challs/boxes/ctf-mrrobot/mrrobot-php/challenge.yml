@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-php
+title:
+  fr: PHP version
+category: MrRobot
+points: 5
+visibility: public
+order: 60
+validation:
+  type: flag
+  flag: 5.5.29
+legacy:
+  section: MrRobot-php

@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-nmap
+title:
+  fr: Nmap
+category: DC-4
+points: 5
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: 22:80
+legacy:
+  section: DC-4-nmap

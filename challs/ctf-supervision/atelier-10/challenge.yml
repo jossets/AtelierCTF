@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-10
+title:
+  fr: Connaitre le service
+category: Supervision
+points: 1
+visibility: public
+order: 240
+validation:
+  type: none
+legacy:
+  section: Atelier-10

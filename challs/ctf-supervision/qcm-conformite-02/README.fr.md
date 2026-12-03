@@ -1,0 +1,1 @@
+Le RGPD concerne :

@@ -1,0 +1,20 @@
+id: ctf-elk-trainingelkdoc
+title:
+  fr: Documentation
+category: TrainingELK
+points: 1
+visibility: public
+order: 60
+validation:
+  type: qcm
+  choices:
+  - text: Log Process Visualize
+    correct: false
+  - text: Collect Database Visualization
+    correct: false
+  - text: Ingest Store Consume
+    correct: true
+  - text: Robert56$
+    correct: false
+legacy:
+  section: TrainingELKDoc

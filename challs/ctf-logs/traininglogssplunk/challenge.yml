@@ -1,0 +1,14 @@
+id: ctf-logs-traininglogssplunk
+title:
+  fr: Splunk – importer les logs Apache
+category: TrainingLogs
+points: 1
+visibility: public
+order: 20
+validation:
+  type: none
+files:
+- apache.log
+box: ctf-splunk
+legacy:
+  section: TrainingLogsSplunk

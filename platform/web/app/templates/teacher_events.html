@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Events – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher">← Gestion</a></p>
+<h1>Events</h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<p><a href="/teacher/events/new">Créer un event</a></p>
+<table class="list">
+  <tr><th>Nom</th><th>Mode</th><th>État</th><th>Début (UTC)</th><th>Fin (UTC)</th><th></th></tr>
+  {% for e in events %}
+  <tr><td><a href="/teacher/events/{{ e.id }}">{{ e.name }}</a></td><td>{{ e.mode }}</td>
+    <td>{{ {"upcoming": "à venir", "running": "en cours", "ended": "terminé"}[e.state] }}</td>
+    <td>{{ e.starts_at.strftime("%d/%m/%Y %H:%M") }}</td><td>{{ e.ends_at.strftime("%d/%m/%Y %H:%M") }}</td>
+    <td><a href="/teacher/dashboard?event_id={{ e.id }}">tableau de bord</a> · <a href="/api/teacher/events/{{ e.id }}/export.csv">CSV</a></td></tr>
+  {% else %}<tr><td class="muted">Aucun event.</td></tr>{% endfor %}
+</table>
+{% endblock %}

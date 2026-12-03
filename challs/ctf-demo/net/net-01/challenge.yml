@@ -1,0 +1,14 @@
+id: ctf-demo-net-net-01
+title:
+  fr: Telnet - pcap
+category: Network protocol
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: flag_02_telnet_c_pas_net
+files:
+- flag02.gz.pcapng
+legacy:
+  section: Net_01

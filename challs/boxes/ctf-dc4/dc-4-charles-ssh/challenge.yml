@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-charles-ssh
+title:
+  fr: Ssh Charles
+category: DC-4
+points: 5
+visibility: public
+order: 210
+validation:
+  type: flag
+  flag: /usr/bin/teehee
+legacy:
+  section: DC-4-charles-ssh

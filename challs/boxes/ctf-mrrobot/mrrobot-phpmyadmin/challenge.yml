@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-phpmyadmin
+title:
+  fr: phpmyadmin
+category: MrRobot
+points: 5
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: 127.0.0.1
+legacy:
+  section: MrRobot-phpmyadmin

@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-phpmyadmin2
+title:
+  fr: Webapps
+category: MrRobot
+points: 12
+visibility: public
+order: 260
+validation:
+  type: flag
+  flag: phpmyadmin
+legacy:
+  section: MrRobot-phpmyadmin2

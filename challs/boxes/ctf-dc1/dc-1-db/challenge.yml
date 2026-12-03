@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-db
+title:
+  fr: MySQL
+category: DC-1
+points: 5
+visibility: public
+order: 140
+validation:
+  type: flag
+  flag: Fred
+legacy:
+  section: DC-1-db

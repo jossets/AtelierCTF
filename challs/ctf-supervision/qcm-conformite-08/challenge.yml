@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-08
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 100
+validation:
+  type: qcm
+  choices:
+  - text: Une adresse IP associée à un utilisateur
+    correct: true
+  - text: Une adresse email nominative
+    correct: true
+  - text: Un numéro de port réseau d’un serveur
+    correct: false
+legacy:
+  section: QCM-Conformite-08

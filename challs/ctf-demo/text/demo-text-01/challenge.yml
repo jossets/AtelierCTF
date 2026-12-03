@@ -1,0 +1,12 @@
+id: ctf-demo-text-demo-text-01
+title:
+  fr: Flag static
+category: Premiers Flag
+points: 1
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_Premier_flag
+legacy:
+  section: Demo-text-01

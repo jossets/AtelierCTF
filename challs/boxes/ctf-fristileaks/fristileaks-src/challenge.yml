@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-src
+title:
+  fr: Sources
+category: Fristileaks
+points: 5
+visibility: public
+order: 20
+validation:
+  type: flag
+  flag: '4'
+legacy:
+  section: Fristileaks-src

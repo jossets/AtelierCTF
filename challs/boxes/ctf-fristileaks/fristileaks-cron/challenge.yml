@@ -1,0 +1,14 @@
+id: ctf-fristileaks-fristileaks-cron
+title:
+  fr: cron
+category: Fristileaks
+points: 5
+visibility: public
+order: 200
+validation:
+  type: flag
+  flag: whoisyourgodnow.txt
+hints:
+- fr: echo "/home/admin/chmod -R 777 /home/admin/" > /tmp/runthis
+legacy:
+  section: Fristileaks-cron

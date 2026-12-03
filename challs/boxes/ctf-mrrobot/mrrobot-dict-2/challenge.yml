@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-dict-2
+title:
+  fr: Dictionnaire
+category: MrRobot
+points: 5
+visibility: public
+order: 150
+validation:
+  type: flag
+  flag: '75'
+legacy:
+  section: MrRobot-dict

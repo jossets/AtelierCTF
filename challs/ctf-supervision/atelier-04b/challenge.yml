@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-04b
+title:
+  fr: analyse manuelle des logs ssh
+category: Supervision
+points: 1
+visibility: public
+order: 180
+validation:
+  type: none
+legacy:
+  section: Atelier-04b

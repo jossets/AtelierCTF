@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-charles-strings
+title:
+  fr: Strings
+category: DC-4
+points: 5
+visibility: public
+order: 230
+validation:
+  type: flag
+  flag: --help
+legacy:
+  section: DC-4-charles-strings

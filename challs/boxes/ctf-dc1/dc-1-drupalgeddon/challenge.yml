@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-drupalgeddon
+title:
+  fr: 'Drupalgeddon: CVE 2014-3704'
+category: DC-1
+points: 5
+visibility: public
+order: 50
+validation:
+  type: flag
+  flag: users_roles
+legacy:
+  section: DC-1-drupalgeddon

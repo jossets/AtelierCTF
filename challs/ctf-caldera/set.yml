@@ -1,0 +1,15 @@
+id: ctf-caldera
+theme: Training
+category: Caldera
+label: Caldera
+box: ctf-caldera
+boxes:
+  ctf-caldera:
+    services:
+      main:
+        image: ctf-caldera
+        http:
+          port: 8888
+          route: path
+legacy:
+  cfg: ctf-caldera/challenges.cfg

@@ -1,0 +1,13 @@
+id: ctf-logs-traininglogsproxifier
+title:
+  fr: Proxifier
+category: TrainingLogs
+points: 1
+visibility: public
+order: 180
+validation:
+  type: none
+files:
+- proxifier.log
+legacy:
+  section: TrainingLogsProxifier

@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-login-post-passwd-err
+title:
+  fr: Login - Curl Password error
+category: MrRobot
+points: 5
+visibility: public
+order: 200
+validation:
+  type: flag
+  flag: incorrect
+legacy:
+  section: MrRobot-login-post-passwd-err

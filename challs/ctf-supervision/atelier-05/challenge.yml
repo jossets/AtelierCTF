@@ -1,0 +1,12 @@
+id: ctf-supervision-atelier-05
+title:
+  fr: logs http
+category: Supervision
+points: 1
+visibility: public
+order: 200
+validation:
+  type: flag
+  flag: /var/log/nginx/access.log
+legacy:
+  section: Atelier-05

@@ -1,0 +1,14 @@
+id: ctf-metasploit-shell-to-meterpreter
+title: { fr: "Faire évoluer un shell", en: "Upgrading a shell" }
+category: TrainingMetasploit
+points: 10
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag: "post/multi/manage/shell_to_meterpreter"
+  max_attempts: null
+hints:
+  - { fr: "`search shell_to_meterpreter` dans msfconsole, sur une des sessions déjà ouvertes (vsftpd ou UnrealIRCd).",
+      en: "`search shell_to_meterpreter` in msfconsole, on one of the sessions already open (vsftpd or UnrealIRCd)." }
+box: ctf-metasploit

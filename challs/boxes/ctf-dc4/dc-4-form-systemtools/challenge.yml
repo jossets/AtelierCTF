@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-form-systemtools
+title:
+  fr: System Tools
+category: DC-4
+points: 5
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag: radio
+legacy:
+  section: DC-4-form-systemtools

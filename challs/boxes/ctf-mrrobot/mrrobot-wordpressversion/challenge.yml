@@ -1,0 +1,14 @@
+id: ctf-mrrobot-mrrobot-wordpressversion
+title:
+  fr: CMS version
+category: MrRobot
+points: 5
+visibility: public
+order: 50
+validation:
+  type: flag
+  flag: 4.3.25
+hints:
+- fr: <generator>?v=xxxxx</generator>
+legacy:
+  section: MrRobot-wordpressversion

@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-06
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 80
+validation:
+  type: qcm
+  choices:
+  - text: La directive NIS2
+    correct: false
+  - text: Le RGPD
+    correct: true
+  - text: La norme ISO 27001 uniquement
+    correct: false
+legacy:
+  section: QCM-Conformite-06

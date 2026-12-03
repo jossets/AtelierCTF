@@ -1,0 +1,11 @@
+id: ctf-win-challenge-2
+title: { fr: "Windows 7", en: "Windows 7" }
+category: Windows
+points: 10
+visibility: public
+order: 20
+validation:
+  type: flag
+  flag: FLAG_WIN7_C_2_l4_B4LL3
+legacy:
+  section: Challenge_2

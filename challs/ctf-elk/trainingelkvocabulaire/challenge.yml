@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkvocabulaire
+title:
+  fr: Presentation
+category: TrainingELK
+points: 1
+visibility: public
+order: 40
+validation:
+  type: none
+legacy:
+  section: TrainingELKVocabulaire

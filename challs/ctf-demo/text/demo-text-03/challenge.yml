@@ -1,0 +1,18 @@
+id: ctf-demo-text-demo-text-03
+title:
+  fr: QCM réponses multiples
+category: Premiers Flag
+points: 1
+visibility: public
+order: 30
+validation:
+  type: qcm
+  choices:
+  - text: Est le second message du 3-way handshake de TCP
+    correct: true
+  - text: Est la réponse du serveur TCP à un SYN
+    correct: true
+  - text: Est la réponse à un ACK
+    correct: false
+legacy:
+  section: Demo-text-03

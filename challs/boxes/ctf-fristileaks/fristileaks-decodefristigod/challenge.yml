@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-decodefristigod
+title:
+  fr: Decode Fristigod
+category: Fristileaks
+points: 5
+visibility: public
+order: 220
+validation:
+  type: flag
+  flag: LetThereBeFristi!
+legacy:
+  section: Fristileaks-decodefristigod

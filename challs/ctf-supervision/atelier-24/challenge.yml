@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-24
+title:
+  fr: Scapy http app
+category: Supervision
+points: 1
+visibility: public
+order: 320
+validation:
+  type: none
+legacy:
+  section: Atelier-24

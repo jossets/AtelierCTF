@@ -1,0 +1,12 @@
+id: ctf-demo-timer-demo-timer-01
+title:
+  fr: Timer 01
+category: Demo-Timer
+points: 1
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: Demo_timer_01
+legacy:
+  section: Demo-timer-01

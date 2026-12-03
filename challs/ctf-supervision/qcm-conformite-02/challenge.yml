@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-02
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 40
+validation:
+  type: qcm
+  choices:
+  - text: La protection des données personnelles
+    correct: true
+  - text: La protection des données purement techniques ne contenant aucune information sur une personne
+    correct: false
+  - text: Les organismes qui traitent des données de citoyens européens
+    correct: true
+legacy:
+  section: QCM-Conformite-02

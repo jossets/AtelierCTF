@@ -1,0 +1,23 @@
+{# Panneau d'une instance : inst = Instance active, back = page de retour après une action #}
+<div class="card instance">
+  <p><strong>{{ "Terminal" if inst.kind.value == "xterm" else inst.box }}</strong>
+     <span class="tag ok">en marche</span>
+     <span class="muted">jusqu'à {{ inst.expires_at.strftime("%H:%M") }} UTC</span></p>
+  {% for name, s in ((inst.info or {}).get("services") or {}).items() %}
+  <ul class="svc">
+    {% if s.url %}<li><a href="/instances/{{ inst.id }}/open/{{ name | urlencode }}" target="_blank" rel="noopener">Ouvrir {{ name if name != "main" else "" }}</a></li>{% endif %}
+    {% if s.host %}<li class="muted">Nom sur votre réseau (depuis le terminal) : <code>{{ s.host }}</code></li>{% endif %}
+    {% for port, addr in (s.tcp or {}).items() %}<li>Port {{ port }} : <code>{{ addr }}</code></li>{% endfor %}
+  </ul>
+  {% endfor %}
+  <div class="actions">
+    <form method="post" action="/instances/{{ inst.id }}/extend" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="next" value="{{ back }}">
+      <button type="submit">Prolonger</button>
+    </form>
+    <form method="post" action="/instances/{{ inst.id }}/stop" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="next" value="{{ back }}">
+      <button type="submit" class="secondary">Arrêter</button>
+    </form>
+  </div>
+</div>

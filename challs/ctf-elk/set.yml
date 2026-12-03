@@ -1,0 +1,6 @@
+id: ctf-elk
+theme: Training
+category: TrainingELK
+label: Elk
+legacy:
+  cfg: ctf-elk/challenges.cfg

@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-titre
+title:
+  fr: HTML sources
+category: DC-4
+points: 5
+visibility: public
+order: 30
+validation:
+  type: flag
+  flag: System Tools
+legacy:
+  section: DC-4-titre

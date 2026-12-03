@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-md5
+title:
+  fr: John MD5
+category: MrRobot
+points: 12
+visibility: public
+order: 300
+validation:
+  type: flag
+  flag: abcdefghijklmnopqrstuvwxyz
+legacy:
+  section: MrRobot-md5

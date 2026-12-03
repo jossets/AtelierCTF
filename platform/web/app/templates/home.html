@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Challenges – AtelierCTF{% endblock %}
+{% block content %}
+{% macro event_banner(event) %}
+{% if event %}
+<p class="info" role="status"><strong>{{ event.name }}</strong> —
+  {{ "examen" if event.mode.value == "examen" else "atelier" }} en cours, jusqu'à
+  {{ event.ends_at.strftime("%d/%m/%Y %H:%M") }} (UTC).
+  {% if event.mode.value == "examen" %}Résultats des QCM, score et classement masqués jusqu'à la fin.{% endif %}</p>
+{% endif %}
+{% endmacro %}
+<h1>Challenges</h1>
+{{ event_banner(event) }}
+{% if not exam %}<p>Votre score : <strong>{{ score }}</strong> point{{ "s" if score > 1 }} – <a href="/scoreboard">classement</a></p>{% endif %}
+{% for e in upcoming %}<p class="muted">À venir : {{ e.name }} ({{ e.mode.value }}), le {{ e.starts_at.strftime("%d/%m/%Y %H:%M") }} (UTC).</p>{% endfor %}
+{% for theme in themes %}
+  <h2>{{ theme.name or "Divers" }}</h2>
+  <ul class="sets">
+  {% for s in theme.sets %}
+    <li>
+      <a href="/sets/{{ s.id | urlencode }}">{{ s.label }}</a>
+      {% if s.timed %}<span class="tag">chronométré</span>{% endif %}
+      <span class="muted">{{ s.done }}/{{ s.total }} {{ "traité" if exam else "résolu" }}{{ "s" if s.done > 1 }} · {{ s.points }} pt</span>
+      {% if s.total and s.done == s.total %}<span class="tag ok">terminé</span>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">Aucun challenge n'est disponible pour le moment.</p>
+{% endfor %}
+{% endblock %}

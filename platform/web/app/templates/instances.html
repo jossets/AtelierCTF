@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Mes instances – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/">← Challenges</a></p>
+<h1>Mes instances</h1>
+{% if not enabled %}
+<p class="muted">Les instances ne sont pas activées sur cette plateforme.</p>
+{% else %}
+<h2>Terminal</h2>
+{% if xterm %}
+  {% with inst = xterm, back = "/instances" %}{% include "_instance.html" %}{% endwith %}
+{% else %}
+<form method="post" action="/xterm" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <p>Un terminal Linux avec les outils du CTF, sur le même réseau que vos instances.</p>
+  <button type="submit">Lancer le terminal</button>
+</form>
+{% endif %}
+<h2>Challenges ({{ boxes | length }}/{{ max_boxes }})</h2>
+<p class="muted">Au-delà de {{ max_boxes }}, lancer une nouvelle instance arrête la plus ancienne.</p>
+{% for inst in boxes %}
+  {% with back = "/instances" %}{% include "_instance.html" %}{% endwith %}
+  {% if inst.challenge_id %}<p class="muted"><a href="/c/{{ inst.challenge_id | urlencode }}">Voir le challenge</a></p>{% endif %}
+{% else %}
+<p class="muted">Aucune instance en cours.</p>
+{% endfor %}
+{% endif %}
+{% endblock %}

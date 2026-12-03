@@ -1,0 +1,21 @@
+services:
+  ctf-metasploit:
+    build: .
+    image: esna/ctf-metasploit:0.1.0
+    container_name: ctf-metasploit
+    hostname: ctf-metasploit
+    restart: unless-stopped
+    networks:
+      - ctf_internal
+    # No host port publishing by default. Attach the CTF engine/student
+    # network to ctf_internal, or adapt networking to your platform.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  ctf_internal:
+    name: ctf-metasploit-internal
+    internal: true

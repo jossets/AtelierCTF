@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-wp-reverseshell
+title:
+  fr: Wordpress - reverseshell
+category: MrRobot
+points: 12
+visibility: public
+order: 250
+validation:
+  type: flag
+  flag: bitnami
+legacy:
+  section: MrRobot-wp-reverseshell

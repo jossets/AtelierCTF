@@ -1,0 +1,13 @@
+id: ctf-demo-tcp-server-challenge-1
+title:
+  fr: TCP serveur
+category: TCPServer
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_tcp_server
+box: ctf-demo-tcp-server
+legacy:
+  section: Challenge_1

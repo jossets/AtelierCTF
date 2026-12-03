@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-john2
+title:
+  fr: John 2
+category: DC-1
+points: 5
+visibility: public
+order: 160
+validation:
+  type: flag
+  flag: 53cr3t
+legacy:
+  section: DC-1-john2

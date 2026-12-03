@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-potos
+title:
+  fr: Yolo les potos
+category: Fristileaks
+points: 5
+visibility: public
+order: 160
+validation:
+  type: flag
+  flag: '256'
+legacy:
+  section: Fristileaks-potos

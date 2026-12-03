@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-john3
+title:
+  fr: John
+category: DC-1
+points: 5
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: orange
+legacy:
+  section: DC-1-john3

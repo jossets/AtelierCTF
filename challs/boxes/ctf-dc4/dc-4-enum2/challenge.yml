@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-enum2
+title:
+  fr: Enumeration - fichiers lisibles
+category: DC-4
+points: 5
+visibility: public
+order: 160
+validation:
+  type: flag
+  flag: old-passwords.bak
+legacy:
+  section: DC-4-enum2

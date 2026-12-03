@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsopenssh02
+title:
+  fr: OpenSSH 02
+category: TrainingLogs
+points: 1
+visibility: public
+order: 150
+validation:
+  type: flag
+  flag: '496'
+legacy:
+  section: TrainingLogsOpenSSH02

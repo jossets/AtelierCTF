@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-jim-mail2
+title:
+  fr: Mail
+category: DC-4
+points: 5
+visibility: public
+order: 200
+validation:
+  type: flag
+  flag: ^xHhA&hvim0y
+legacy:
+  section: DC-4-jim-mail2

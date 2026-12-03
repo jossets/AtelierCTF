@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-wordpresscredentials
+title:
+  fr: Wordpress credentials
+category: MrRobot
+points: 12
+visibility: public
+order: 270
+validation:
+  type: flag
+  flag: 570fd42948
+legacy:
+  section: MrRobot-wordpresscredentials

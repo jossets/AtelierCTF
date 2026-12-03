@@ -1,0 +1,134 @@
+# AtelierCTF – production, un seul hôte (docs/specs.md §10).
+# Installé dans /opt/atelierctf par deploy/deploy.py ; variables dans /opt/atelierctf/.env (généré sur l'hôte, 600).
+#
+#   Internet ──80/443──> traefik ──> web (ctf.<domaine>)        réseau control
+#                              └──> instances (<id>-<svc>.<domaine>, ForwardAuth vers web)
+#   20000-29999/tcp ──> relais TCP des instances (publiés par l'agent)
+#   agent : seul à accéder au socket Docker ; Traefik lit ses routes par HTTP (GET /traefik/config).
+#
+# Rien d'autre n'est publié : web, base et agent ne sont joignables que par les réseaux Docker internes.
+name: atelier
+
+services:
+  db:
+    image: postgres:16.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atelier
+      POSTGRES_USER: atelier
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atelier -d atelier"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    shm_size: 256m
+    networks: [backend]
+
+  web:
+    image: atelier/web:${ATELIER_WEB_TAG:?ATELIER_WEB_TAG manquant (deploy.py images)}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ATELIER_ENVIRONMENT: prod
+      ATELIER_SECRET_KEY: ${ATELIER_SECRET_KEY:?ATELIER_SECRET_KEY manquant}
+      ATELIER_DATABASE_URL: postgresql+psycopg://atelier:${POSTGRES_PASSWORD}@db:5432/atelier
+      ATELIER_PUBLIC_URL: https://${ATELIER_PLATFORM_HOST:?ATELIER_PLATFORM_HOST manquant}
+      ATELIER_AGENT_URL: http://agent:8100
+      ATELIER_AGENT_TOKEN: ${ATELIER_AGENT_TOKEN:?ATELIER_AGENT_TOKEN manquant}
+      ATELIER_AGENT_HOST_NAME: ${ATELIER_HOST_NAME:-lab01}
+      ATELIER_AGENT_PUBLIC_DOMAIN: ${ATELIER_LAB_DOMAIN:?ATELIER_LAB_DOMAIN manquant}
+      ATELIER_SMTP_HOST: ${ATELIER_SMTP_HOST:-}
+      ATELIER_SMTP_PORT: ${ATELIER_SMTP_PORT:-587}
+      ATELIER_SMTP_USER: ${ATELIER_SMTP_USER:-}
+      ATELIER_SMTP_PASSWORD: ${ATELIER_SMTP_PASSWORD:-}
+      ATELIER_SMTP_FROM: ${ATELIER_SMTP_FROM:-}
+      # uvicorn --proxy-headers : IP réelle des clients (limites de débit par IP). Sûr ici parce que le port 8000 n'est
+      # joignable que par Traefik, qui réécrit X-Forwarded-* (il ne reprend jamais ceux du client).
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      # Écriture : l'éditeur web modifie set.yml, challenge.yml et README.*.md (liste blanche dans app/editor.py).
+      # edits/ garde les originaux des fichiers modifiés (diff, patch, annulation).
+      - ./challs:/srv/challs
+      - ./edits:/srv/edits
+    networks: [backend, control]
+
+  agent:
+    image: atelier/agent:${ATELIER_AGENT_TAG:?ATELIER_AGENT_TAG manquant (deploy.py images)}
+    restart: unless-stopped
+    environment:
+      ATELIER_AGENT_TOKEN: ${ATELIER_AGENT_TOKEN}
+      ATELIER_AGENT_PUBLIC_HOST: ${ATELIER_LAB_DOMAIN}
+      ATELIER_AGENT_URL_SCHEME: https
+      ATELIER_AGENT_ROUTE_MODE: fqdn
+      ATELIER_AGENT_TRAEFIK_CONTAINER: atelier-traefik
+      ATELIER_AGENT_TRAEFIK_ENTRYPOINT: websecure
+      ATELIER_AGENT_TRAEFIK_TLS: "true"
+      ATELIER_AGENT_TRAEFIK_MIDDLEWARES: atelier-auth@file,atelier-lab-headers@file
+      ATELIER_AGENT_IMAGE_PATTERNS: ${ATELIER_AGENT_IMAGE_PATTERNS:-ctf-*,atelier/*}
+      ATELIER_AGENT_RELAY_IMAGE: atelier/agent:${ATELIER_AGENT_TAG:?ATELIER_AGENT_TAG manquant (deploy.py images)}
+      ATELIER_AGENT_PUBLISH_IP: 0.0.0.0
+      ATELIER_AGENT_PORT_MIN: "20000"
+      ATELIER_AGENT_PORT_MAX: "29999"
+      ATELIER_AGENT_MAX_INSTANCES: ${ATELIER_AGENT_MAX_INSTANCES:-600}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - agent-state:/var/lib/atelier-agent
+    networks: [control]
+
+  traefik:
+    image: traefik:v3.7
+    container_name: atelier-traefik   # l'agent le relie aux réseaux des étudiants qui ont une instance web
+    restart: unless-stopped
+    depends_on: [agent]
+    environment:
+      # DNS-01 chez OVH (certificat *.<domaine>) : clés limitées à la zone, dans .env (jamais dans git)
+      OVH_ENDPOINT: ${OVH_ENDPOINT:-ovh-eu}
+      OVH_APPLICATION_KEY: ${OVH_APPLICATION_KEY:-}
+      OVH_APPLICATION_SECRET: ${OVH_APPLICATION_SECRET:-}
+      OVH_CONSUMER_KEY: ${OVH_CONSUMER_KEY:-}
+    command:
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.web.http.aliasheadersstrategy=delete
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.aliasheadersstrategy=delete
+      - --entrypoints.websecure.http.tls.certresolver=le
+      - --entrypoints.websecure.http.tls.domains[0].main=${ATELIER_LAB_DOMAIN}
+      - --entrypoints.websecure.http.tls.domains[0].sans=*.${ATELIER_LAB_DOMAIN}
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+      - --certificatesresolvers.le.acme.caserver=${ACME_CA_SERVER:-https://acme-v02.api.letsencrypt.org/directory}
+      - --certificatesresolvers.le.acme.dnschallenge.provider=ovh
+      - --certificatesresolvers.le.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+      - --providers.http.endpoint=http://agent:8100/traefik/config
+      - --providers.http.pollInterval=1s
+      - --providers.providersthrottleduration=500ms
+      - --providers.http.maxresponsebodysize=20000000
+      - --providers.http.headers.Authorization=Bearer ${ATELIER_AGENT_TOKEN}
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --log.level=INFO
+      - --accesslog=false
+    volumes:
+      - ./traefik/dynamic:/etc/traefik/dynamic:ro
+      - ./traefik/acme:/acme
+    ports:
+      - "80:80"
+      - "443:443"
+    networks: [control]
+
+volumes:
+  pgdata:
+  agent-state:
+
+networks:
+  backend:
+  control:
+    name: atelier-control

@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-allowed
+title:
+  fr: allowed
+category: Fristileaks
+points: 5
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag: uploads
+legacy:
+  section: Fristileaks-allowed

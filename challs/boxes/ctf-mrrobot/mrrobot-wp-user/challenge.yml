@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-wp-user
+title:
+  fr: Wordpress - User
+category: MrRobot
+points: 12
+visibility: public
+order: 230
+validation:
+  type: flag
+  flag: mich05654
+legacy:
+  section: MrRobot-wp-user

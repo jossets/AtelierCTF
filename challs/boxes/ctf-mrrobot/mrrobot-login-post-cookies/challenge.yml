@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-login-post-cookies
+title:
+  fr: Login - Curl
+category: MrRobot
+points: 5
+visibility: public
+order: 180
+validation:
+  type: flag
+  flag: Invalid
+legacy:
+  section: MrRobot-login-post-cookies

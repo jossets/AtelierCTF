@@ -1,0 +1,14 @@
+id: ctf-logs
+theme: Training
+category: TrainingLogs
+label: Logs
+boxes:
+  ctf-splunk:
+    services:
+      main:
+        image: ctf-splunk
+        http:
+          port: 8000
+          route: path
+legacy:
+  cfg: ctf-logs/challenges.cfg

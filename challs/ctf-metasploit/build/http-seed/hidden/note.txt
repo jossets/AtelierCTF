@@ -1,0 +1,2 @@
+Repertoire interne — ne pas indexer.
+Zone de depot temporaire du personnel. Le fichier flag.txt est a usage de l'equipe.

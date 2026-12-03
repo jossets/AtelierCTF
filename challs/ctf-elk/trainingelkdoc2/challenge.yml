@@ -1,0 +1,20 @@
+id: ctf-elk-trainingelkdoc2
+title:
+  fr: Documentation 2
+category: TrainingELK
+points: 1
+visibility: public
+order: 70
+validation:
+  type: qcm
+  choices:
+  - text: Collecter
+    correct: false
+  - text: Processer
+    correct: false
+  - text: Visualiser
+    correct: true
+  - text: Filter
+    correct: false
+legacy:
+  section: TrainingELKDoc2

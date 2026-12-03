@@ -1,0 +1,7 @@
+# Site de production (versionné : aucun secret ici).
+# Accès SSH : deploy/servers.yml (non versionné) ; secrets : /opt/atelierctf/.env sur l'hôte et deploy/creds/ (non versionnés).
+server: yoloctf.org          # entrée de deploy/servers.yml (utilisateur, clé SSH)
+address: 37.187.26.64        # connexion par IP : l'ancien serveur (94.23.7.101) peut encore répondre au nom
+platform_host: ctf.yoloctf.org
+lab_domain: yoloctf.org      # instances : <instance>-<service>.yoloctf.org (certificat *.yoloctf.org, DNS-01 OVH)
+host_name: lab01             # nom de l'hôte de challenges dans la base

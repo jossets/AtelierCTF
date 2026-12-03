@@ -1,0 +1,20 @@
+id: ctf-elk-trainingelkgrok2
+title:
+  fr: Grok
+category: TrainingELK
+points: 1
+visibility: public
+order: 160
+validation:
+  type: qcm
+  choices:
+  - text: Xls
+    correct: false
+  - text: Json
+    correct: true
+  - text: Csv
+    correct: false
+  - text: Raw
+    correct: false
+legacy:
+  section: TrainingELKGrok2

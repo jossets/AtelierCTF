@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-neverguess
+title:
+  fr: Fichier caché
+category: MrRobot
+points: 12
+visibility: public
+order: 280
+validation:
+  type: flag
+  flag: hello
+legacy:
+  section: MrRobot-neverguess

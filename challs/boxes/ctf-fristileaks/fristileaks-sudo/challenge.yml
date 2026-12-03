@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-sudo
+title:
+  fr: Sudo
+category: Fristileaks
+points: 5
+visibility: public
+order: 250
+validation:
+  type: flag
+  flag: fristi
+legacy:
+  section: Fristileaks-sudo

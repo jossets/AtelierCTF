@@ -1,0 +1,16 @@
+id: ctf-metasploit-ssh-version
+title: { fr: "SSH : quelle version ?", en: "SSH: which version?" }
+category: TrainingMetasploit
+points: 5
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: "OpenSSH 7.2p2"
+  max_attempts: null
+hints:
+  - { fr: "Utilisez `auxiliary/scanner/ssh/ssh_version` contre le port 22 de l'instance.",
+      en: "Use `auxiliary/scanner/ssh/ssh_version` against the instance's port 22." }
+  - { fr: "La réponse est le nom du logiciel suivi de son numéro de version, séparés par un espace (ex. « OpenSSH 7.2p2 »).",
+      en: "The answer is the software name followed by its version number, separated by a space (e.g. « OpenSSH 7.2p2 »)." }
+box: ctf-metasploit
