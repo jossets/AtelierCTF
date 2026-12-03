@@ -23,8 +23,3 @@ automatiquement l'adresse de votre propre terminal sur le réseau : pas besoin d
 
 Une fois le shell obtenu, le flag est dans le dossier personnel de l'utilisateur connecté.
 
-**Ce que fait vraiment cette cible** : plutôt qu'un vrai vsftpd 2.3.4 d'origine (binaire ancien, difficile à faire tourner
-de façon reproductible et porteur d'autres défauts sans intérêt ici), le conteneur reproduit uniquement le comportement
-exploité par le module Metasploit : une bannière `220 (vsFTPd 2.3.4)`, puis l'ouverture d'un interpréteur de commandes sur
-le port 6200 quand le nom d'utilisateur envoyé contient `:)`. Le module `vsftpd_234_backdoor` fonctionne donc normalement
-contre elle, sans qu'il soit nécessaire de faire tourner le code historique.
