@@ -204,6 +204,16 @@ def test_static_urls_are_versioned_and_cached(live):
     assert live.get("/static/nope.css?v=1").status_code == 404
 
 
+def test_edit_icon_on_set_page_only_for_teachers(live):
+    login(live)
+    page = live.get("/sets/jeu").text
+    assert "/teacher/challs/edit" not in page
+    as_prof(live)
+    page = live.get("/sets/jeu").text
+    assert 'href="/teacher/challs/edit?path=jeu/a/challenge.yml"' in page
+    assert page.count("/teacher/challs/edit?path=") == 4                     # un par challenge du sujet
+
+
 def test_set_cells_can_be_folded_and_start_open(live):
     login(live)
     page = live.get("/sets/jeu").text

@@ -58,6 +58,10 @@
     {% if c.max_attempts %}<span class="muted">{{ c.attempts }}/{{ c.max_attempts }} essai{{ "s" if c.max_attempts > 1 }}</span>{% endif %}
     {% if c.solved %}<span class="tag ok">résolu</span>{% elif c.submitted %}<span class="tag">soumis</span>{% endif %}
     <a class="permalink" href="/c/{{ c.ch.id | urlencode }}" title="Ouvrir seul" aria-label="Ouvrir {{ c.title }} seul">↗</a>
+    {% if user.role.value == "teacher" %}
+    <a class="permalink" href="/teacher/challs/edit?path={{ (c.ch.path ~ '/challenge.yml') | urlencode }}"
+       title="Éditer ce challenge" aria-label="Éditer {{ c.title }}">✎</a>
+    {% endif %}
   </header>
   <div class="cell-body" id="b-{{ loop.index }}">
   {% with back = "set" %}{% include "_challenge_body.html" %}{% endwith %}
