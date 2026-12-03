@@ -1,0 +1,13 @@
+id: ctf-demo-nginx-challenge-1
+title:
+  fr: Web serveur
+category: Nginx
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_nginx
+box: ctf-demo-nginx
+legacy:
+  section: Challenge_1

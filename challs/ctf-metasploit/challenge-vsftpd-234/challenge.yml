@@ -1,0 +1,19 @@
+id: ctf-metasploit-vsftpd-234
+title: { fr: "vsFTPd 2.3.4", en: "vsFTPd 2.3.4" }
+category: TrainingMetasploit
+points: 20
+visibility: public
+order: 20
+validation:
+  type: flag
+  dynamic: true
+  prefix: ESNA_metasploit_vsftpd_
+  max_attempts: null
+hints:
+  - { fr: "Cherchez le module Metasploit pour vsftpd 2.3.4, puis utilisez-le contre l'hôte de l'instance.",
+      en: "Search for the Metasploit module for vsftpd 2.3.4, then use it against the instance's host." }
+  - { fr: "Une fois l'instance lancée, le panneau « Instance » affiche le nom de la cible sur votre réseau : c'est la
+            valeur à mettre dans RHOSTS.",
+      en: "Once the instance is running, the « Instance » panel shows the target's name on your network: that's the
+            value to put in RHOSTS." }
+box: ctf-metasploit

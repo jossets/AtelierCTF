@@ -1,0 +1,9 @@
+#
+# a copier dans ~/.bashrc
+#
+
+export GOROOT=/usr/local/go
+export GOPATH=~/go_workspace
+export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+
+

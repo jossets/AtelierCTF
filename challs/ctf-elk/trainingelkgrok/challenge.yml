@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkgrok
+title:
+  fr: Grok
+category: TrainingELK
+points: 1
+visibility: public
+order: 150
+validation:
+  type: none
+legacy:
+  section: TrainingELKGrok

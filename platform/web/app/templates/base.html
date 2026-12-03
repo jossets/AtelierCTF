@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b10">
+  <title>{% block title %}AtelierCTF{% endblock %}</title>
+  <link rel="stylesheet" href="{{ static("style.css") }}">
+</head>
+{% if user and frame %}
+<body class="app">
+<div class="layout" data-layout>
+  {# ------------------------------------------------------------------ index (repliable) #}
+  <aside class="sidebar" id="sidebar" aria-label="Index">
+    <div class="side-head">
+      <a class="brand" href="/">AtelierCTF</a>
+      <button type="button" class="side-toggle" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true"
+              title="Menu">☰</button>
+    </div>
+    <nav class="side-nav">
+      <a class="side-item{% if request.url.path == '/account' %} current{% endif %}" href="/account"><span class="ico">@</span>{{ user.name }}</a>
+      {% if frame.agent %}
+        {% if frame.xterm %}
+        <a class="side-item" href="/instances/{{ frame.xterm.id }}/open/main" target="_blank" rel="noopener"><span class="ico">&gt;_</span>Terminal
+          <span class="tag ok">ouvert</span></a>
+        {% else %}
+        <form method="post" action="/xterm" class="side-item">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="next" value="{{ request.url.path }}">
+          <button type="submit" class="link"><span class="ico">&gt;_</span>Lancer le terminal</button>
+        </form>
+        {% endif %}
+        <a class="side-item{% if request.url.path == '/instances' %} current{% endif %}" href="/instances"><span class="ico">[ ]</span>Mes instances</a>
+      {% endif %}
+
+      <p class="side-sep">Liste des challenges</p>
+      {% for theme in frame.themes %}
+      <details class="side-theme" open>
+        <summary>{{ theme.name or "Divers" }}</summary>
+        <ul>
+          {% for s in theme.sets %}
+          <li><a href="/sets/{{ s.id | urlencode }}"{% if s.id == current_set %} class="current" aria-current="page"{% endif %}>
+              {{ s.label }}</a>
+              <span class="progress{% if s.total and s.done == s.total %} full{% endif %}">{{ s.done }}/{{ s.total }}</span></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% else %}
+      <p class="muted side-item">Aucun challenge disponible.</p>
+      {% endfor %}
+
+      {% if not frame.exam or user.role.value == "teacher" %}{# classement masqué pendant un examen #}
+      <p class="side-sep">Scores</p>
+      <a class="side-item{% if request.url.path == '/scoreboard' %} current{% endif %}" href="/scoreboard"><span class="ico">#</span>Classement</a>
+      {% endif %}
+      {% if user.role.value == "teacher" %}
+      <p class="side-sep">Enseignant</p>
+      <a class="side-item{% if request.url.path.startswith('/teacher') and request.url.path != '/teacher/dashboard' %} current{% endif %}" href="/teacher"><span class="ico">$</span>Gestion</a>
+      <a class="side-item{% if request.url.path == '/teacher/dashboard' %} current{% endif %}" href="/teacher/dashboard"><span class="ico">~</span>Tableau de bord</a>
+      {% endif %}
+      <p class="side-sep"></p>
+      <a class="side-item{% if request.url.path == '/about' %} current{% endif %}" href="/about"><span class="ico">?</span>À propos</a>
+      <form method="post" action="/logout" class="side-item">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link"><span class="ico">x</span>Se déconnecter</button>
+      </form>
+    </nav>
+  </aside>
+
+  {# ------------------------------------------------------------------ contenu #}
+  <main class="{% block main_class %}{% endblock %}">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% if info %}<p class="info" role="status">{{ info }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ------------------------------------------------------------------ notifications (mises à jour en direct) #}
+  <aside class="notices" aria-label="Notifications" aria-live="polite"
+         data-live-fragment="/notify/fragment?back={{ request.url.path | urlencode }}" data-live-stream="/notify/stream" data-live-jitter="3000" data-live-quiet>
+    {% with notices = frame %}{% include "_notify.html" %}{% endwith %}
+  </aside>
+</div>
+<script src="{{ static("live.js") }}" defer></script>
+<script src="{{ static("ui.js") }}" defer></script>
+</body>
+{% else %}
+<body>
+  <header>
+    <a class="brand" href="/">AtelierCTF</a>
+    {% if user %}
+    <nav>
+      <a href="/">Challenges</a>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link">Se déconnecter</button>
+      </form>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="{{ self.main_class() }}">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% if info %}<p class="info" role="status">{{ info }}</p>{% endif %}
+    {{ self.content() }}
+  </main>
+  {% if user %}<script src="{{ static("live.js") }}" defer></script>{% endif %}
+</body>
+{% endif %}
+</html>

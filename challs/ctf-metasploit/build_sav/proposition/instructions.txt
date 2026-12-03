@@ -1,0 +1,482 @@
+# Mission : finaliser le laboratoire pédagogique CTF Metasploit ESNA
+
+Tu interviens comme un ingénieur senior spécialisé en cybersécurité, développement Python, Docker, émulation de protocoles réseau et conception de laboratoires pédagogiques.
+
+Tu dois reprendre le projet `ctf-metasploit` et le transformer en un laboratoire Metasploit complet, opérationnel et reproductible, destiné à des étudiants d'IUT dans le cadre d'un atelier encadré de découverte de Metasploit.
+
+Tu disposes des fichiers existants du projet. **Commence par les examiner intégralement avant toute modification.** Ne pars pas du principe que les descriptions du projet sont exactes : vérifie le code, les ports, les protocoles, les services et les challenges.
+
+## 1. Objectif général
+
+Le laboratoire doit permettre à un étudiant équipé d'une VM Kali Linux d'utiliser réellement `msfconsole` pour :
+
+- Identifier les services et leurs versions.
+- Effectuer des reconnaissances avec les modules auxiliaires.
+- Rechercher et sélectionner des modules Metasploit.
+- Exploiter des vulnérabilités volontairement ém ulées.
+- Obtenir des sessions lorsque le challenge le prévoit.
+- Manipuler les sessions et les jobs.
+- Explorer les informations obtenues.
+- Récupérer des flags correspondant aux challenges.
+- Valider les résultats dans le moteur CTF existant.
+
+Le laboratoire doit être entièrement isolé et ne doit cibler que les services du conteneur pédagogique.
+
+**Ne remplace pas les véritables interactions Metasploit par des scripts simulant les résultats attendus.** Un challenge annoncé comme exploitable doit réellement fonctionner avec le module Metasploit correspondant.
+
+## 2. Contraintes architecturales impératives
+
+### Image Docker unique
+
+Conserver une seule image Docker pour l'ensemble des services.
+
+Ne pas créer une image Docker par challenge ou par service.
+
+Les services doivent être lancés dans le même conteneur, avec des processus indépendants.
+
+### Isolation des utilisateurs Unix
+
+Conserver le principe d'un utilisateur Unix différent pour chaque service :
+
+- `ftp` : UID 2000
+- `irc` : UID 2001
+- `distcc` : UID 2002
+- `samba` : UID 2003
+- `www` : UID 2004
+- `mysql` : UID 2005
+- `ssh` : UID 2006
+- `ctf` : UID 2007
+
+Chaque service doit fonctionner avec les privilèges minimaux nécessaires.
+
+Aucun service réseau ne doit fonctionner en root.
+
+Le superviseur de processus peut démarrer en root uniquement si nécessaire, puis abandonner les privilèges pour chaque service.
+
+### Sécurité Docker
+
+Conserver et renforcer les protections existantes :
+
+- Pas de `--privileged`.
+- Aucun accès au socket Docker.
+- Système de fichiers en lecture seule lorsque possible.
+- Répertoire temporaire en `tmpfs`.
+- Réseau Docker interne.
+- Aucun port publié sur l'hôte par défaut.
+- Pas de communication sortante vers Internet depuis le laboratoire.
+- Limitation des capacités Linux.
+- Pas de montage de répertoires sensibles de l'hôte.
+- Arrêt propre des processus lors du SIGTERM.
+
+Le laboratoire doit être utilisable depuis une VM Kali connectée explicitement au réseau isolé du laboratoire.
+
+Documenter précisément cette configuration.
+
+## 3. Remplacer les stubs par de véritables services compatibles
+
+Le projet actuel comporte plusieurs stubs qui ne permettent pas de réaliser les challenges annoncés.
+
+Tu dois les remplacer par des implémentations fonctionnelles.
+
+Privilégier les émulations Python maîtrisées plutôt que le téléchargement de vieux binaires vulnérables depuis Internet.
+
+Les émulateurs doivent reproduire suffisamment fidèlement les protocoles et comportements vulnérables pour que les modules Metasploit ciblés puissent fonctionner.
+
+Les versions annoncées dans les bannières doivent être cohérentes avec les comportements réellement implémentés.
+
+### FTP
+
+Implémenter un véritable serveur FTP pédagogique.
+
+Fonctionnalités attendues :
+
+- Connexion et authentification.
+- Mode passif et, si nécessaire, mode actif.
+- Transfert de fichiers.
+- Commandes FTP usuelles.
+- Support de l'anonymat lorsque le challenge le demande.
+- Bannière cohérente avec la version annoncée.
+- Répertoires et permissions contrôlés.
+
+Le challenge FTP anonyme doit réellement permettre de récupérer un fichier contenant un flag.
+
+Pour le challenge `vsftpd 2.3.4`, implémenter une émulation contrôlée du comportement de la porte dérobée associé à CVE-2011-2523, dans un environnement strictement isolé.
+
+Ne pas télécharger ni distribuer le binaire vulnérable original.
+
+Le comportement doit pouvoir être testé avec le module Metasploit correspondant, et pas seulement avec un client FTP.
+
+### IRC
+
+Remplacer le stub par un serveur IRC suffisamment compatible avec le protocole attendu par Metasploit.
+
+Prévoir notamment :
+
+- Connexion TCP.
+- Négociation IRC.
+- Commandes de base.
+- Bannières et réponses cohérentes.
+- Émulation contrôlée du comportement associé à UnrealIRCd 3.2.8.1.
+
+Le challenge doit permettre de vérifier la détection et, si prévu, l'exploitation par le module Metasploit correspondant.
+
+### SSH
+
+Le service actuel ne fournit qu'une bannière.
+
+Le remplacer par un véritable endpoint SSH permettant au minimum :
+
+- La négociation SSH.
+- L'identification du serveur.
+- L'authentification contrôlée.
+- Une interaction cohérente avec les modules auxiliaires Metasploit prévus.
+
+Si une vulnérabilité ou une exploitation est annoncée, elle doit être réellement implémentée et testée.
+
+Ne pas présenter une simple bannière comme un serveur SSH fonctionnel.
+
+### HTTP
+
+Conserver le serveur HTTP, mais le rendre complet pour les besoins pédagogiques :
+
+- Pages accessibles.
+- Répertoires cachés.
+- Fichiers de sauvegarde.
+- Indexation ou absence d'indexation selon le challenge.
+- En-têtes HTTP cohérents.
+- Pages d'information sur les services.
+- Flags dédiés à certains challenges.
+
+Les challenges de reconnaissance Web doivent pouvoir être réalisés avec les modules Metasploit appropriés.
+
+### SMB
+
+Le stub TCP actuel doit être remplacé par un véritable service SMB compatible avec les outils de reconnaissance Metasploit.
+
+Évaluer les solutions possibles :
+
+- Implémentation Python d'un serveur SMB minimal.
+- Samba configuré dans le conteneur unique, avec utilisateur dédié.
+- Autre solution pertinente.
+
+Privilégier la solution la plus fiable et la plus simple à maintenir.
+
+Le challenge SMB doit permettre une véritable reconnaissance et une interaction avec le service.
+
+### MySQL
+
+Remplacer le stub TCP par un serveur MySQL fonctionnel ou une implémentation compatible avec les opérations réellement utilisées par les modules Metasploit.
+
+Prévoir :
+
+- Handshake MySQL.
+- Authentification.
+- Comptes pédagogiques.
+- Bases et tables de démonstration.
+- Permissions volontairement imparfaites.
+- Données contenant un flag.
+
+Le challenge doit être réalisable avec un client MySQL et les modules auxiliaires Metasploit prévus.
+
+### DistCC
+
+Remplacer le stub par un service réellement compatible avec le protocole DistCC attendu par le module Metasploit.
+
+L'exploitation doit être possible dans le périmètre du laboratoire et ne doit pas permettre d'accéder à l'hôte Docker.
+
+## 4. Revoir les 20 challenges
+
+Le fichier `challenges-metasploit.md` définit les 20 challenges.
+
+Conserve leur progression pédagogique et leurs noms, sauf si un problème technique impose une modification justifiée.
+
+Pour chaque challenge :
+
+1. Vérifier que le service requis existe.
+2. Vérifier que le port est accessible depuis Kali.
+3. Vérifier que le module Metasploit existe réellement.
+4. Vérifier que le module est compatible avec le service.
+5. Définir les commandes exactes à utiliser dans `msfconsole`.
+6. Définir le résultat attendu.
+7. Définir l'emplacement du flag.
+8. Définir la méthode de validation du flag.
+9. Ajouter un test automatisé de non-régression.
+
+Attention : ne pas inventer des noms de modules Metasploit ou des options.
+
+Vérifier leur existence et leur fonctionnement avec une installation Metasploit de référence.
+
+Les challenges doivent conserver une progression adaptée à des étudiants débutants :
+
+| Niveau | Objectif |
+|---|---|
+| 1 | Découverte de l'environnement |
+| 2 | Reconnaissance des services |
+| 3 | Recherche de modules |
+| 4 | Exploitation encadrée |
+| 5 | Gestion des sessions |
+| 6 | Post-exploitation pédagogique |
+| 7 | Maîtrise de msfconsole |
+
+Les challenges 15 à 20 doivent notamment permettre de comprendre les payloads, sessions, jobs, bases de données Metasploit et l'enchaînement des opérations.
+
+Ne pas valider un challenge simplement parce que l'étudiant a tapé une commande : le flag doit être effectivement récupéré.
+
+## 5. Gestion des flags et intégration CTF
+
+Le moteur CTF existant utilise des définitions de ce type :
+
+```ini
+[Challenge_1]
+name: Web serveur
+value: 10
+category: Metasploit
+flag: ESNA_demo_nginx
+description:
+    Browse le site web en WEBSERVER_URL/CHALL_DOCKERNAME/ et entre le flag trouvé.
+```
+
+Respecter ce format.
+
+Les flags doivent :
+
+- Être différents pour chaque challenge.
+- Être stockés dans les emplacements prévus.
+- Être accessibles uniquement après la manipulation pédagogique attendue.
+- Ne pas être exposés directement dans le HTML public, les logs ou les variables d'environnement.
+- Pouvoir être validés par le moteur CTF existant.
+
+Prévoir une séparation claire entre les données du laboratoire et les mécanismes de validation CTF.
+
+Ne pas modifier le moteur CTF existant sans nécessité.
+
+## 6. Tests automatisés obligatoires
+
+Créer une véritable suite de tests.
+
+Elle doit comprendre :
+
+### Tests de démarrage
+
+- Vérification du démarrage du conteneur.
+- Vérification de chaque processus.
+- Vérification des ports.
+- Vérification des utilisateurs Unix.
+- Vérification des permissions.
+- Vérification de l'arrêt propre.
+
+### Tests protocolaires
+
+Tester réellement les protocoles FTP, IRC, SSH, HTTP, SMB, MySQL et DistCC.
+
+Ne pas se contenter d'un test `socket.connect()`.
+
+### Tests Metasploit
+
+Créer une procédure permettant d'exécuter les modules Metasploit depuis une VM Kali de référence.
+
+Pour chaque challenge, vérifier :
+
+- Que le module se charge.
+- Que la cible est détectée.
+- Que l'action attendue fonctionne.
+- Que le flag peut être obtenu.
+- Que le résultat est reproductible.
+
+Lorsque c'est possible, automatiser les tests via `msfconsole -q -x`.
+
+Ne pas considérer un challenge comme terminé tant que le test correspondant n'est pas passé.
+
+### Rapport de tests
+
+Générer un rapport lisible indiquant :
+
+- Challenge.
+- Service.
+- Module Metasploit.
+- Résultat du test.
+- Durée.
+- État : PASS / FAIL / NOT IMPLEMENTED.
+- Éventuelles limitations.
+
+## 7. Documentation
+
+Mettre à jour le README avec :
+
+- Architecture globale.
+- Liste des services.
+- Ports et versions.
+- Utilisateurs Unix.
+- Construction de l'image.
+- Démarrage et arrêt.
+- Configuration réseau de Kali.
+- Commandes de diagnostic.
+- Procédure de remise à zéro.
+- Procédure de validation des challenges.
+
+Créer également :
+
+`docs/CHALLENGES.md`
+- Présentation pédagogique des 20 challenges.
+- Objectifs.
+- Prérequis.
+- Indices progressifs.
+- Résultats attendus.
+
+`docs/ADMINISTRATION.md`
+- Administration du conteneur.
+- Logs.
+- Réinitialisation.
+- Dépannage.
+- Sécurité.
+
+`docs/ARCHITECTURE.md`
+- Architecture logicielle.
+- Services.
+- Processus.
+- Permissions.
+- Réseau.
+- Gestion des flags.
+
+`docs/TESTS.md`
+- Procédures de tests.
+- Commandes exactes.
+- Résultats attendus.
+
+Créer un guide étudiant séparé, sans révéler directement les flags.
+
+## 8. Qualité du code
+
+Respecter les règles suivantes :
+
+- Python 3.12.
+- Code structuré et documenté.
+- Typage Python lorsque pertinent.
+- Gestion propre des exceptions.
+- Logs structurés.
+- Configuration centralisée.
+- Pas de secrets codés en dur.
+- Pas de dépendances inutiles.
+- Dépendances versionnées.
+- Pas de téléchargement non maîtrisé de binaires vulnérables.
+- Scripts reproductibles.
+
+Éviter de créer une architecture inutilement complexe.
+
+La priorité est la fiabilité et la simplicité de maintenance.
+
+## 9. Méthode de travail
+
+Ne tente pas de tout réécrire en une seule opération.
+
+Procède par étapes.
+
+### Étape 1 — Audit
+
+Examine tous les fichiers.
+
+Produis un rapport d'audit identifiant :
+
+- Ce qui fonctionne.
+- Ce qui est incomplet.
+- Ce qui est incorrect.
+- Les dépendances manquantes.
+- Les problèmes de sécurité.
+- Les écarts entre les challenges annoncés et les fonctionnalités réelles.
+
+### Étape 2 — Conception
+
+Propose une architecture cible.
+
+Pour chaque service, précise :
+
+- Technologie retenue.
+- Protocole implémenté.
+- Port.
+- Utilisateur Unix.
+- Comportement pédagogique.
+- Module Metasploit visé.
+- Test de validation.
+
+Vérifie la faisabilité des modules Metasploit avant de figer les choix techniques.
+
+### Étape 3 — Implémentation progressive
+
+Implémente dans cet ordre :
+
+1. Infrastructure Docker et supervision des processus.
+2. HTTP et FTP.
+3. IRC et SSH.
+4. MySQL et SMB.
+5. DistCC.
+6. Comportements vulnérables contrôlés.
+7. Flags et intégration CTF.
+8. Documentation et tests.
+
+Construis et teste l'image après chaque étape.
+
+### Étape 4 — Validation
+
+Exécute les tests disponibles.
+
+Si Metasploit n'est pas installé dans ton environnement, ne prétends pas avoir validé les modules.
+
+Dans ce cas :
+
+- Prépare les scripts de test.
+- Prépare les commandes exactes à exécuter depuis Kali.
+- Identifie clairement les validations restant à effectuer.
+- N'indique pas PASS pour un test non exécuté.
+
+### Étape 5 — Livraison
+
+À la fin, fournis :
+
+- L'arborescence finale.
+- Les fichiers modifiés et ajoutés.
+- Les commandes de build.
+- Les commandes de lancement.
+- Les résultats des tests réellement exécutés.
+- Les éventuels tests restant à réaliser.
+- Les limitations connues.
+- Le numéro de version du laboratoire.
+
+Prépare une archive ZIP complète du projet final, sans inclure les caches, environnements virtuels, fichiers temporaires ou images Docker.
+
+## 10. Règles de sécurité et de périmètre
+
+Ce laboratoire est destiné à un usage pédagogique autorisé, dans un réseau isolé.
+
+Les comportements vulnérables doivent être volontairement limités :
+
+- Aucune connexion sortante.
+- Aucun accès à l'hôte.
+- Aucune persistance.
+- Aucun mécanisme de propagation.
+- Aucune exécution de code en dehors du conteneur.
+- Aucune exposition sur le réseau public.
+- Aucun accès à des données réelles.
+
+Les comportements de type RCE doivent être confinés à l'utilisateur Unix du service ou à un compte non privilégié dédié.
+
+Ne jamais exécuter les services en root pour simplifier une exploitation.
+
+## 11. Critère de réussite final
+
+Le projet sera considéré comme terminé uniquement lorsque :
+
+- L'image Docker unique se construit.
+- Tous les services annoncés fonctionnent réellement.
+- Les protocoles sont compatibles avec les outils ciblés.
+- Les challenges disposent de scénarios cohérents.
+- Les modules Metasploit annoncés ont été vérifiés.
+- Les flags sont récupérables par les manipulations prévues.
+- Les tests automatisés sont disponibles.
+- La documentation permet à un administrateur de déployer le laboratoire et à un étudiant de le prendre en main.
+- L'ensemble est reproductible.
+
+**Priorité absolue : un challenge réellement fonctionnel plutôt que vingt challenges superficiellement implémentés.**
+
+Ne masque jamais une fonctionnalité manquante derrière une simulation ou une documentation qui prétendrait qu'elle fonctionne.
+
+Commence maintenant par l'audit du projet. Présente tes conclusions et ton architecture cible avant de modifier les fichiers.

@@ -1,0 +1,21 @@
+version: '3'
+version: "3"
+
+services:
+  ctf-splunk:
+    build: build/. 
+    image: ctf-splunk
+    #ports:
+    #  - "8000:8000"
+    container_name: ctf-splunk
+    networks:
+      - traefik_challsLAN
+    labels:
+      - "traefik.enable=true"
+      - "traefik.frontend.rule=Host:splunk.yoloctf.org"
+      - "traefik.port=8000"
+      - "traefik.docker.network=traefik_challsLAN"
+
+networks:
+  traefik_challsLAN:
+    external: true

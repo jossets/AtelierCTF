@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-13
+title:
+  fr: ssh creds ftw
+category: Supervision
+points: 1
+visibility: public
+order: 270
+validation:
+  type: none
+legacy:
+  section: Atelier-13

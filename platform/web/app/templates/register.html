@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inscription – AtelierCTF{% endblock %}
+{% block content %}
+<h1>Inscription</h1>
+{% if closed %}
+<p class="error">La plateforme est fermée pour le moment : les inscriptions reprendront à son ouverture.</p>
+{% else %}
+<form method="post" action="/register" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Code de la classe <input name="code" value="{{ code }}" required maxlength="32" autocomplete="off"></label>
+  <label>Nom et prénom <input name="name" value="{{ name }}" required maxlength="200" autocomplete="name"></label>
+  <label>E-mail <input type="email" name="email" value="{{ email }}" required maxlength="254" autocomplete="email"></label>
+  <label>Mot de passe (8 caractères au moins)
+    <input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <label>Confirmation <input type="password" name="password2" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <button type="submit">Créer mon compte</button>
+</form>
+{% endif %}
+<p>Déjà inscrit ? <a href="/login">Se connecter</a>.</p>
+{% endblock %}

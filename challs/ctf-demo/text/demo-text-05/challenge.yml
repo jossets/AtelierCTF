@@ -1,0 +1,19 @@
+id: ctf-demo-text-demo-text-05
+title:
+  fr: Affichage Latex
+category: Premiers Flag
+points: 1
+visibility: public
+order: 50
+validation:
+  type: qcm
+  choices:
+  - text: AC,AY,BA,CB,CD,DB,DD,YC,YY
+    correct: true
+  - text: AC,AY,CB,DB,YC,YY
+    correct: false
+  - text: AC,AY,BA,DD,YC,YY
+    correct: false
+  max_attempts: 2
+legacy:
+  section: Demo-text-05

@@ -1,0 +1,13 @@
+id: ctf-demo-mariadb-challenge-1
+title:
+  fr: Web serveur
+category: Nginx-MariaDB
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_nginx_maria
+box: ctf-demo-nginx-maria
+legacy:
+  section: Challenge_1

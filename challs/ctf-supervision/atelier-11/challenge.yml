@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-11
+title:
+  fr: LFI
+category: Supervision
+points: 1
+visibility: public
+order: 250
+validation:
+  type: none
+legacy:
+  section: Atelier-11

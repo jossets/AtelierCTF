@@ -1,0 +1,12 @@
+id: ctf-elk-trainingelkgrok3
+title:
+  fr: Grok
+category: TrainingELK
+points: 1
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: Secret number is 426700912b
+legacy:
+  section: TrainingELKGrok3

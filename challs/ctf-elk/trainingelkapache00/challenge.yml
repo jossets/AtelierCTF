@@ -1,0 +1,12 @@
+id: ctf-elk-trainingelkapache00
+title:
+  fr: Discover
+category: TrainingELK
+points: 1
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: '9999'
+legacy:
+  section: TrainingELKApache00

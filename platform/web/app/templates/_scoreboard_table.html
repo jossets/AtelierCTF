@@ -1,0 +1,9 @@
+<table class="list">
+  <tr><th>#</th><th>Nom</th><th class="num">Résolus</th><th class="num">Points</th></tr>
+  {% for r in rows %}
+  <tr {% if r.user_id == me %}class="me"{% endif %}><td>{{ r.rank }}</td><td>{{ r.name }}</td>
+      <td class="num">{{ r.solved }}</td><td class="num">{{ r.score }}</td></tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">Aucun point marqué sur cette sélection.</td></tr>
+  {% endfor %}
+</table>

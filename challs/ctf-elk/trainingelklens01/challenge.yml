@@ -1,0 +1,12 @@
+id: ctf-elk-trainingelklens01
+title:
+  fr: Lens
+category: TrainingELK
+points: 1
+visibility: public
+order: 130
+validation:
+  type: flag
+  flag: '273'
+legacy:
+  section: TrainingELKLens01

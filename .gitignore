@@ -1,0 +1,17 @@
+# Secrets et configuration locale
+.env
+acme.json
+deploy/servers.yml
+deploy/creds/
+.claude/settings.local.json
+
+# Originaux des fichiers modifiés depuis l'éditeur web (dev)
+.edits/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.egg-info/

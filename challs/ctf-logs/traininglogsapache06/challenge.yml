@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsapache06
+title:
+  fr: Apache 06
+category: TrainingLogs
+points: 1
+visibility: public
+order: 80
+validation:
+  type: flag
+  flag: 208.91.156.11
+legacy:
+  section: TrainingLogsApache06

@@ -1,0 +1,15 @@
+id: ctf-demo-web-flag-dynamic-challenge-1
+title:
+  fr: Web serveur
+category: Nginx_dynamic_flag
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  dynamic: true
+  prefix: ESNA_demo_nginx_dynamic_
+  legacy_flag_location: /var/www/html/index.php
+box: ctf-demo-web-flag-dynamic
+legacy:
+  section: Challenge_1

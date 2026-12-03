@@ -1,0 +1,20 @@
+id: ctf-elk-trainingelkoverview02
+title:
+  fr: ELK 2
+category: TrainingELK
+points: 1
+visibility: public
+order: 30
+validation:
+  type: qcm
+  choices:
+  - text: GNU Affero General Public License v3.0 only
+    correct: true
+  - text: Server Side Public License, v1
+    correct: true
+  - text: Elastic License 2.0
+    correct: true
+  - text: Une triple license avec les trois ci-dessus
+    correct: true
+legacy:
+  section: TrainingELKOverview02

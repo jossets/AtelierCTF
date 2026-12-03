@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsnginx01
+title:
+  fr: Nginx 01
+category: TrainingLogs
+points: 1
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: '51462'
+legacy:
+  section: TrainingLogsNginx01

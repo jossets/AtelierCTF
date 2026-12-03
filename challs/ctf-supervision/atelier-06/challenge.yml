@@ -1,0 +1,12 @@
+id: ctf-supervision-atelier-06
+title:
+  fr: logs http en erreurs
+category: Supervision
+points: 1
+visibility: public
+order: 210
+validation:
+  type: flag
+  flag: /var/log/nginx/error.log
+legacy:
+  section: Atelier-06

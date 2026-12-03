@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-06b
+title:
+  fr: analyse manuelle des logs http
+category: Supervision
+points: 1
+visibility: public
+order: 220
+validation:
+  type: none
+legacy:
+  section: Atelier-06b

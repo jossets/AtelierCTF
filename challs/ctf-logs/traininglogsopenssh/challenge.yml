@@ -1,0 +1,13 @@
+id: ctf-logs-traininglogsopenssh
+title:
+  fr: OpenSSH
+category: TrainingLogs
+points: 1
+visibility: public
+order: 130
+validation:
+  type: none
+files:
+- openssh.log
+legacy:
+  section: TrainingLogsOpenSSH

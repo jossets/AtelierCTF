@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-00
+title:
+  fr: Atelier
+category: Supervision
+points: 1
+visibility: public
+order: 130
+validation:
+  type: none
+legacy:
+  section: Atelier-00

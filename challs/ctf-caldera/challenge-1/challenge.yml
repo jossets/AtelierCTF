@@ -1,0 +1,12 @@
+id: ctf-caldera-challenge-1
+title:
+  fr: Prise en main
+category: Caldera
+points: 10
+visibility: public
+order: 10
+validation:
+  type: none
+box: ctf-caldera
+legacy:
+  section: Challenge_1

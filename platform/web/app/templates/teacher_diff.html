@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Diff – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher/challs">← Challenges</a></p>
+<h1>Modifications{% if scope %} : <code>{{ scope }}</code>{% endif %}</h1>
+{% if files %}
+<p>{% for f in files %}<code>{{ f.path }}</code> <span class="tag warn">{{ f.state }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p><a href="/teacher/challs/patch?scope={{ scope | urlencode }}">Télécharger le patch</a>
+  <span class="muted">— à appliquer à la racine du dépôt : <code>git apply atelierctf-….patch</code></span></p>
+<pre class="diff">{% for line in patch.splitlines() %}<span class="{{ 'add' if line.startswith('+') and not line.startswith('+++') else 'del' if line.startswith('-') and not line.startswith('---') else 'hunk' if line.startswith('@@') else 'meta' if line.startswith(('diff ', '---', '+++', 'new file')) else '' }}">{{ line }}</span>
+{% endfor %}</pre>
+<form method="post" action="/teacher/challs/revert" data-confirm="Annuler ces modifications ?">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="scope" value="{{ scope }}">
+  <button type="submit" class="secondary">Annuler ces modifications</button>
+</form>
+{% else %}<p class="muted">Aucune modification.</p>{% endif %}
+{% endblock %}

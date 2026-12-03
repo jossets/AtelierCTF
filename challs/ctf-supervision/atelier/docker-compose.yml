@@ -1,0 +1,88 @@
+version: "3.9"
+
+services:
+
+  service:
+    build:
+      context: build/service/
+      dockerfile: Dockerfile
+    container_name: service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.11
+    ports:
+      - "8080:80"
+      - "2222:22"
+
+  attack01:
+    build:
+      context: build/attack01/
+      dockerfile: Dockerfile
+    container_name: attack01
+    depends_on:
+      - service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.21
+
+  attack02:
+    build:
+      context: build/attack02/
+      dockerfile: Dockerfile
+    container_name: attack02
+    depends_on:
+      - service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.22
+
+  attack03:
+    build:
+      context: build/attack03/
+      dockerfile: Dockerfile
+    container_name: attack03
+    depends_on:
+      - service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.23
+
+  attack04:
+    build:
+      context: build/attack04/
+      dockerfile: Dockerfile
+    container_name: attack04
+    depends_on:
+      - service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.24
+
+  attack05:
+    build:
+      context: build/attack05/
+      dockerfile: Dockerfile
+    container_name: attack05
+    depends_on:
+      - service
+    networks:
+      labnet:
+        ipv4_address: 11.100.1.25
+
+
+  sniffer:
+      build:
+        context: build/sniffer/
+        dockerfile: Dockerfile
+      container_name: sniffer
+      cap_add:
+        - NET_ADMIN
+        - NET_RAW
+      networks:
+        labnet:
+          ipv4_address: 11.100.1.99
+
+networks:
+  labnet:
+    external: true
+    name: atelier_labnet

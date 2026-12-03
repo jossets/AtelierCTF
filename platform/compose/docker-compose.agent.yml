@@ -1,0 +1,64 @@
+# Hôte de challenges : agent + Traefik (docs/specs.md §6). L'agent est le seul composant qui monte le socket Docker ;
+# Traefik lit ses routes auprès de l'agent (provider HTTP) et vérifie chaque accès auprès du serveur web (ForwardAuth).
+#
+# Usage : cp env.default .env (remplir ATELIER_AGENT_TOKEN)
+#         docker compose -f docker-compose.agent.yml up -d --build      # avant docker-compose.web.yml (crée le réseau)
+#
+# L'agent n'expose aucun port : le serveur web le joint par le réseau « atelier-control ». Sur un hôte distant, publier 8100
+# uniquement vers l'IP du serveur web (firewall OVH), idéalement derrière du mTLS.
+#
+# ⚠ La plateforme et les labs doivent avoir des NOMS D'HÔTE différents (les cookies ignorent le port) :
+#   en dev, plateforme sur http://127.0.0.1:8000 et labs sur http://localhost:8080.
+
+services:
+  agent:
+    build: ../agent
+    image: atelier/agent:dev
+    restart: unless-stopped
+    environment:
+      ATELIER_AGENT_TOKEN: ${ATELIER_AGENT_TOKEN:?définir ATELIER_AGENT_TOKEN dans .env}
+      ATELIER_AGENT_PUBLIC_HOST: ${ATELIER_LAB_HOST:-localhost}
+      ATELIER_AGENT_PUBLIC_PORT: ${ATELIER_LAB_PORT:-8080}
+      # fqdn : une origine par instance (<instance>-<service>.<hôte>). En dev, *.localhost résout sans DNS.
+      # path : repli sans DNS wildcard, sans isolation entre instances dans le navigateur (docs/specs.md §6.3).
+      ATELIER_AGENT_ROUTE_MODE: ${ATELIER_AGENT_ROUTE_MODE:-fqdn}
+      ATELIER_AGENT_TRAEFIK_CONTAINER: atelier-traefik
+      ATELIER_AGENT_TRAEFIK_MIDDLEWARES: atelier-auth@file,atelier-lab-headers@file
+      ATELIER_AGENT_IMAGE_PATTERNS: ${ATELIER_AGENT_IMAGE_PATTERNS:-ctf-*,atelier/*}
+      ATELIER_AGENT_RELAY_IMAGE: atelier/agent:dev
+      ATELIER_AGENT_PORT_MIN: ${ATELIER_AGENT_PORT_MIN:-20000}
+      ATELIER_AGENT_PORT_MAX: ${ATELIER_AGENT_PORT_MAX:-29999}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - agent-state:/var/lib/atelier-agent
+    networks: [control]
+
+  traefik:
+    image: traefik:v3.7
+    container_name: atelier-traefik   # l'agent le relie aux réseaux des étudiants qui ont une instance web
+    restart: unless-stopped
+    depends_on: [agent]
+    command:
+      - --entrypoints.web.address=:80
+      # En-têtes « alias » (X_Forwarded_For…) supprimés : les backends PHP/CGI des challenges les confondraient avec les
+      # en-têtes gérés par Traefik.
+      - --entrypoints.web.http.aliasheadersstrategy=delete
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.http.endpoint=http://agent:8100/traefik/config
+      - --providers.http.pollInterval=1s
+      - --providers.providersthrottleduration=500ms   # une instance lancée est routée en ~1,5 s
+      - --providers.http.maxresponsebodysize=20000000
+      - --providers.http.headers.Authorization=Bearer ${ATELIER_AGENT_TOKEN}
+      - --log.level=INFO
+    volumes:
+      - ../traefik/dynamic:/etc/traefik/dynamic:ro
+    ports:
+      - "${ATELIER_LAB_PORT:-8080}:80"
+    networks: [control]
+
+volumes:
+  agent-state:
+
+networks:
+  control:
+    name: atelier-control

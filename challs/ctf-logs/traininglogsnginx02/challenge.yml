@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsnginx02
+title:
+  fr: Nginx 02
+category: TrainingLogs
+points: 1
+visibility: public
+order: 110
+validation:
+  type: flag
+  flag: '404'
+legacy:
+  section: TrainingLogsNginx02

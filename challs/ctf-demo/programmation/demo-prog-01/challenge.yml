@@ -1,0 +1,13 @@
+id: ctf-demo-programmation-demo-prog-01
+title:
+  fr: print
+category: Programmation
+points: 10
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: ESNA_demo_python_print
+box: ctf-demo-programmation
+legacy:
+  section: demo-prog-01

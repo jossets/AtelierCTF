@@ -1,0 +1,26 @@
+# Construction et test LOCAL de la cible (pas le format plateforme : voir set.yml / challenge.yml pour l'intégration).
+# Reproduit les contraintes de la spec (§6.3) : read_only + tmpfs, no-new-privileges, réseau interne, aucune sortie.
+# Les tmpfs ci-dessous sont les points d'écriture de la cible ; l'agent devra les reproduire au lancement.
+services:
+  target:
+    build: .
+    image: ctf-metasploit-lab:0.2.0
+    container_name: ctf-metasploit-lab
+    hostname: ctf-metasploit-lab
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      FLAG: "ESNA_metasploit_vsftpd_LOCALDEV"
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+      - /run/mysqld:uid=2005,gid=2005
+      - /var/lib/mysql:size=256m,uid=2005,gid=2005,mode=0700
+      - /home/ftp:uid=2000,gid=2000,mode=0700
+      - /home/irc:uid=2001,gid=2001,mode=0700
+      - /srv/ftp:uid=2000,gid=2000,mode=0755
+      - /var/www/html/hidden:uid=2004,gid=2004,mode=0755
+    networks: [internal]
+networks:
+  internal:
+    name: ctf-metasploit-internal
+    internal: true

@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-04c
+title:
+  fr: analyse auto des logs ssh
+category: Supervision
+points: 1
+visibility: public
+order: 190
+validation:
+  type: none
+legacy:
+  section: Atelier-04c

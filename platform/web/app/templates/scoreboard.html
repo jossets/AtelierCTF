@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Classement – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/">← Challenges</a></p>
+<h1>Classement</h1>
+{% if hidden %}
+<p class="info">Le classement est masqué pendant l'examen.</p>
+{% else %}
+<form method="get" action="/scoreboard" class="filters">
+  <label>Classe
+    <select name="class_id"><option value="">Toutes</option>
+    {% for c in classes %}<option value="{{ c.id }}" {% if c.id == class_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select></label>
+  <label>Event
+    <select name="event_id"><option value="">Hors event</option>
+    {% for e in event_choices %}<option value="{{ e.id }}" {% if e.id == event_id %}selected{% endif %}>{{ e.name }}</option>{% endfor %}
+    </select></label>
+  <label>Du <input type="date" name="since" value="{{ since }}"></label>
+  <label>Au <input type="date" name="until" value="{{ until }}"></label>
+  <button type="submit">Filtrer</button>
+</form>
+{% set q = "class_id=" ~ (class_id or "") ~ "&since=" ~ (since | urlencode) ~ "&until=" ~ (until | urlencode) ~ "&event_id=" ~ (event_id or "") %}
+<p class="live-status" data-live-status>chargement…</p>
+<div data-live-fragment="/scoreboard/fragment?{{ q }}" data-live-stream="/scoreboard/stream{% if event_id %}?event_id={{ event_id }}{% endif %}">
+{% include "_scoreboard_table.html" %}
+</div>
+{% endif %}
+{% endblock %}

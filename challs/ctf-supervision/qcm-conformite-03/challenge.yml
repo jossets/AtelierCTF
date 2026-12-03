@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-03
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 50
+validation:
+  type: qcm
+  choices:
+  - text: À la CNIL sous 72 h
+    correct: true
+  - text: Uniquement si plus de 1000 utilisateurs sont concernés
+    correct: false
+  - text: Uniquement en cas d’attaque informatique
+    correct: false
+legacy:
+  section: QCM-Conformite-03

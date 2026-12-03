@@ -1,0 +1,14 @@
+id: ctf-elk-trainingelkimport
+title:
+  fr: Import
+category: TrainingELK
+points: 1
+visibility: public
+order: 90
+validation:
+  type: flag
+  flag: '2.1'
+files:
+- logs/apache.log
+legacy:
+  section: TrainingELKImport

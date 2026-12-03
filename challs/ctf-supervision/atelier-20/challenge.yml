@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-20
+title:
+  fr: Trafic réseau
+category: Supervision
+points: 1
+visibility: public
+order: 280
+validation:
+  type: none
+legacy:
+  section: Atelier-20

@@ -1,0 +1,12 @@
+id: ctf-demo-ssh
+theme: Demo
+category: Ssh
+label: Serveur ssh
+box: ctf-demo-ssh
+boxes:
+  ctf-demo-ssh:
+    services:
+      main:
+        image: ctf-demo-ssh
+legacy:
+  cfg: ctf-demo/ssh/challenges.cfg

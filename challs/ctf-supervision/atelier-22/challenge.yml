@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-22
+title:
+  fr: Scapy ssh
+category: Supervision
+points: 1
+visibility: public
+order: 300
+validation:
+  type: none
+legacy:
+  section: Atelier-22

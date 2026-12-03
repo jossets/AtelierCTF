@@ -1,0 +1,15 @@
+id: ctf-demo-mariadb
+theme: Demo
+category: Nginx-MariaDB
+label: Serveur web nginx avec MariaDB
+box: ctf-demo-nginx-maria
+boxes:
+  ctf-demo-nginx-maria:
+    services:
+      main:
+        image: ctf-demo-nginx-maria
+        http:
+          port: 80
+          route: path
+legacy:
+  cfg: ctf-demo/mariadb/challenges.cfg

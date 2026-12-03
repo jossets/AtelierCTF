@@ -1,0 +1,28 @@
+{# Panneau de notifications : notices = {instances, broadcasts} ; back = page de retour des formulaires.
+   Rendu dans base.html, puis rechargé par live.js à chaque signal (instance expirée, nouveau message). #}
+{% set back = back or request.url.path %}
+<h2 class="notices-title">Notifications</h2>
+{% for b in notices.broadcasts %}
+<div class="notice msg" data-notice-id="b{{ b.id }}">
+  <button type="button" class="dismiss" data-dismiss title="Masquer ce message">×</button>
+  <p class="notice-head">[msg] {{ b.author.name if b.author else "Enseignant" }}
+    <time class="muted" datetime="{{ b.created_at.isoformat() }}" data-local-time>{{ b.created_at.strftime("%H:%M") }}</time></p>
+  <p class="notice-text">{{ b.text }}</p>
+</div>
+{% endfor %}
+{% for inst in notices.instances %}
+<div class="notice inst" data-expires="{{ inst.expires_at.isoformat() }}">
+  <p class="notice-head">{{ "[tty] terminal" if inst.kind.value == "xterm" else "[box] " ~ inst.box }}</p>
+  <p class="notice-text"><span data-countdown>fin de vie à {{ inst.expires_at.strftime("%H:%M") }} UTC</span></p>
+  <div class="actions">
+    <form method="post" action="/instances/{{ inst.id }}/extend" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="next" value="{{ back }}">
+      <button type="submit" class="small">Prolonger</button>
+    </form>
+    {% if inst.challenge_id %}<a class="small" href="/c/{{ inst.challenge_id | urlencode }}">challenge</a>{% endif %}
+  </div>
+</div>
+{% endfor %}
+{% if not notices.broadcasts and not notices.instances %}
+<p class="muted">Rien de nouveau. Les messages des enseignants et la fin de vie de vos instances s'affichent ici.</p>
+{% endif %}

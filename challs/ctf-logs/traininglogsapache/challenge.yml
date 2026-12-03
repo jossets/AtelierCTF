@@ -1,0 +1,11 @@
+id: ctf-logs-traininglogsapache
+title:
+  fr: Apache
+category: TrainingLogs
+points: 1
+visibility: public
+order: 10
+validation:
+  type: none
+legacy:
+  section: TrainingLogsApache

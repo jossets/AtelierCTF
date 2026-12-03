@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsnginx03
+title:
+  fr: Nginx 03
+category: TrainingLogs
+points: 1
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag: Debian APT-HTTP
+legacy:
+  section: TrainingLogsNginx03

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Import – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher/classes/{{ cls.id }}">← {{ cls.name }}</a></p>
+<h1>Import dans {{ cls.name }}</h1>
+{% if errors %}
+  <p class="error" role="alert">Import annulé : aucune ligne n'a été importée.</p>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% else %}
+  <p class="info" role="status">{{ rows | length }} ligne{{ "s" if rows | length > 1 }} traitée{{ "s" if rows | length > 1 }}.
+    {% if queued %}Les liens sont aussi envoyés par e-mail.{% endif %}</p>
+  <p class="error">Ces liens ne seront plus affichés : copiez-les maintenant ou transmettez-les aux étudiants.</p>
+  <table class="list">
+    <tr><th>Nom</th><th>E-mail</th><th>Statut</th><th>Lien</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.status }}</td>
+        <td>{% if r.link %}<input readonly value="{{ r.link }}" size="40" onfocus="this.select()">{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}

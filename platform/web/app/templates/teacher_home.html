@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Gestion – AtelierCTF{% endblock %}
+{% block content %}
+<h1>Gestion</h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<p class="actions"><a href="/teacher/dashboard">Tableau de bord</a> · <a href="/teacher/events">Events</a> · <a href="/teacher/quiz">Questionnaires</a> · <a href="/teacher/challs">Challenges</a></p>
+
+<h2>Message aux étudiants</h2>
+<form method="post" action="/teacher/broadcast" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Message <textarea name="text" rows="3" maxlength="500" required
+    placeholder="Ex. : pause de 10 minutes, reprise à 15 h."></textarea></label>
+  <div class="filters">
+    <label>Destinataires
+      <select name="target">
+        <option value="all">Tout le monde</option>
+        {% if classes %}<optgroup label="Classe">{% for row in classes %}<option value="class:{{ row.c.id }}">{{ row.c.name }}</option>{% endfor %}</optgroup>{% endif %}
+        {% set live_events = events | rejectattr("state", "equalto", "ended") | list %}
+        {% if live_events %}<optgroup label="Inscrits à l'event">{% for e in live_events %}<option value="event:{{ e.id }}">{{ e.name }}</option>{% endfor %}</optgroup>{% endif %}
+      </select></label>
+    <label>Affiché pendant
+      <select name="hours">{% for h in durations %}<option value="{{ h }}" {% if h == 4 %}selected{% endif %}>{{ h }} h</option>{% endfor %}</select></label>
+    <button type="submit">Diffuser</button>
+  </div>
+  <p class="muted">Le message apparaît immédiatement dans le panneau de droite des étudiants connectés.</p>
+</form>
+{% if broadcasts %}
+<table class="list">
+  {% for b in broadcasts %}
+  <tr><td class="pre">{{ b.text }}</td>
+      <td class="muted">{{ b.author.name if b.author else "?" }}, {{ b.created_at.strftime("%d/%m %H:%M") }} UTC →
+        {{ b.expires_at.strftime("%d/%m %H:%M") }}</td>
+      <td><form method="post" action="/teacher/broadcast/{{ b.id }}/end" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondary small">Retirer</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Plateforme</h2>
+<form method="post" action="/teacher/platform" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <p>Accès des étudiants : <strong>{{ "ouvert" if open else "fermé" }}</strong>.
+    <span class="muted">Fermée, la plateforme refuse tous les étudiants (utile pendant un examen).</span></p>
+  <div class="actions">
+    {% if open %}<button type="submit" name="open" value="0">Fermer la plateforme</button>
+    {% else %}<button type="submit" name="open" value="1">Ouvrir la plateforme</button>{% endif %}
+  </div>
+</form>
+<form method="post" action="/teacher/network-policy" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Réseau des challenges (prochaines instances)
+    <select name="policy">
+      <option value="isolated" {% if policy == "isolated" %}selected{% endif %}>Isolé : aucun accès à Internet</option>
+      <option value="internet" {% if policy == "internet" %}selected{% endif %}>Avec accès à Internet</option>
+    </select></label>
+  <button type="submit">Enregistrer</button>
+</form>
+
+<h2>Classes</h2>
+<table class="list">
+  {% for row in classes %}
+  <tr><td><a href="/teacher/classes/{{ row.c.id }}">{{ row.c.name }}</a></td><td class="num">{{ row.members }} étudiant{{ "s" if row.members > 1 }}</td>
+      <td class="muted">{% if row.c.join_code %}code <code>{{ row.c.join_code }}</code>{% else %}inscription libre fermée{% endif %}</td></tr>
+  {% else %}<tr><td class="muted">Aucune classe.</td></tr>{% endfor %}
+</table>
+<form method="post" action="/teacher/classes" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Nouvelle classe <input name="name" required maxlength="120" placeholder="BUT2 RT 2026 G1"></label>
+  <button type="submit">Créer</button>
+</form>
+
+<h2>Events récents</h2>
+<table class="list">
+  {% for e in events %}
+  <tr><td><a href="/teacher/events/{{ e.id }}">{{ e.name }}</a></td><td>{{ e.mode }}</td>
+      <td>{{ {"upcoming": "à venir", "running": "en cours", "ended": "terminé"}[e.state] }}</td>
+      <td><a href="/teacher/dashboard?event_id={{ e.id }}">tableau de bord</a></td></tr>
+  {% else %}<tr><td class="muted">Aucun event.</td></tr>{% endfor %}
+</table>
+<p><a href="/teacher/events/new">Créer un event</a></p>
+{% endblock %}

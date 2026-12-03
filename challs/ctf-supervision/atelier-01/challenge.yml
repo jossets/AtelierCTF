@@ -1,0 +1,13 @@
+id: ctf-supervision-atelier-01
+title:
+  fr: Atelier dockers
+category: Supervision
+points: 1
+visibility: public
+order: 140
+validation:
+  type: none
+files:
+- atelier.zip
+legacy:
+  section: Atelier-01

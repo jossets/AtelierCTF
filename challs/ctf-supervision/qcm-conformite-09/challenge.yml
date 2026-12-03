@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-09
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 110
+validation:
+  type: qcm
+  choices:
+  - text: De réduire les risques associés au traitement de données personnelles
+    correct: true
+  - text: De rendre les données totalement anonymes
+    correct: false
+  - text: De faciliter la conformité au RGPD
+    correct: true
+legacy:
+  section: QCM-Conformite-09

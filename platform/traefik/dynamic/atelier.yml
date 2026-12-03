@@ -1,0 +1,33 @@
+# Configuration dynamique fixe de Traefik (provider file).
+# Les routeurs des instances viennent de l'agent (provider HTTP : GET /traefik/config), pas du socket Docker.
+
+http:
+  middlewares:
+    # Contrôle d'accès de chaque requête vers une instance (docs/specs.md §6.3) : le serveur web vérifie le cookie
+    # propre à l'instance. 204 = accès, 302 = passage par la plateforme pour obtenir le cookie.
+    atelier-auth:
+      forwardAuth:
+        address: "http://web:8000/_forward_auth"
+        trustForwardHeader: false   # X-Forwarded-* recalculés par Traefik, jamais repris du client
+        maxResponseBodySize: 65536
+
+    # Réponses des instances : une valeur vide supprime l'en-tête. Sans Service-Worker-Allowed, un service worker
+    # reste confiné au dossier de son script (/i/<instance>/<service>/) et ne peut pas couvrir tout le site des labs.
+    atelier-lab-headers:
+      headers:
+        customResponseHeaders:
+          Service-Worker-Allowed: ""
+
+  routers:
+    # Échange du ticket contre le cookie de l'instance, servi sur l'hôte des labs.
+    atelier-ticket:
+      rule: "Path(`/_atelier_auth`)"
+      priority: 10000
+      entryPoints: [web]
+      service: atelier-web
+
+  services:
+    atelier-web:
+      loadBalancer:
+        servers:
+          - url: "http://web:8000"

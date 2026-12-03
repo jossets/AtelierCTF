@@ -1,0 +1,12 @@
+id: ctf-logs-traininglogsopenssh04
+title:
+  fr: OpenSSH 04
+category: TrainingLogs
+points: 1
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: 183.62.140.253
+legacy:
+  section: TrainingLogsOpenSSH04

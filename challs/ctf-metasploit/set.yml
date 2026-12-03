@@ -1,0 +1,13 @@
+id: ctf-metasploit
+theme: BUT3
+category: TrainingMetasploit
+label: Metasploit
+box: ctf-metasploit
+boxes:
+  ctf-metasploit:
+    services:
+      main:
+        image: ctf-metasploit-vsftpd
+        env: { FLAG: "{{ flag }}" }
+legacy:
+  cfg: ctf-metasploit/challenges.cfg

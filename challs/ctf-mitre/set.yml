@@ -1,0 +1,6 @@
+id: ctf-mitre
+theme: BUT3
+category: Mitre
+label: Mitre
+legacy:
+  cfg: ctf-mitre/challenges.cfg

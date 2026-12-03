@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-32
+title:
+  fr: Splunk ssh
+category: Supervision
+points: 1
+visibility: public
+order: 350
+validation:
+  type: none
+legacy:
+  section: Atelier-32

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name if event and event.name else "Nouvel event" }} – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher/events">← Events</a></p>
+<h1>{{ event.name if event and event.id else "Nouvel event" }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% set chosen = event.challenge_ids if event else [] %}
+<form method="post" action="/teacher/events/save" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if event and event.id %}<input type="hidden" name="event_id" value="{{ event.id }}">{% endif %}
+  <label>Nom <input name="name" required maxlength="200" value="{{ event.name if event else '' }}"></label>
+  <div class="filters">
+    <label>Mode
+      <select name="mode">
+        <option value="atelier" {% if not event or event.mode != "examen" %}selected{% endif %}>Atelier (résultats immédiats)</option>
+        <option value="examen" {% if event and event.mode == "examen" %}selected{% endif %}>Examen (QCM « soumis », score et classement masqués)</option>
+      </select></label>
+    <label>Début (heure UTC) <input type="datetime-local" name="starts_at" required value="{{ event.starts_local if event else '' }}"></label>
+    <label>Fin (heure UTC) <input type="datetime-local" name="ends_at" required value="{{ event.ends_local if event else '' }}"></label>
+    <label>Réseau des challenges
+      <select name="network_policy">
+        <option value="">Réglage global</option>
+        <option value="isolated" {% if event and event.network_policy == "isolated" %}selected{% endif %}>Isolé</option>
+        <option value="internet" {% if event and event.network_policy == "internet" %}selected{% endif %}>Avec Internet</option>
+      </select></label>
+  </div>
+  <p class="muted">Les heures sont saisies et affichées en UTC (en France : UTC+1 en hiver, UTC+2 en été).</p>
+
+  <fieldset>
+    <legend><strong>Classes inscrites</strong></legend>
+    {% for c in classes %}
+    <label class="choice"><input type="checkbox" name="class_id" value="{{ c.id }}" {% if event and c.id in event.class_ids %}checked{% endif %}> {{ c.name }}</label>
+    {% else %}<span class="muted">Aucune classe.</span>{% endfor %}
+  </fieldset>
+  <label>Étudiants inscrits individuellement (un e-mail par ligne)
+    <textarea name="emails" rows="3">{{ (event.user_emails if event else []) | join("\n") }}</textarea></label>
+
+  <fieldset>
+    <legend><strong>Challenges de l'event</strong>
+      <span class="muted"> — aucun coché : l'event ne change pas ce que voient les étudiants et ne fait que regrouper les points</span></legend>
+    {% for g in groups %}
+    <details {% if g.chs | selectattr("id", "in", chosen) | list %}open{% endif %}>
+      <summary>{{ g.theme ~ " · " if g.theme }}{{ g.label }}{% if g.timed %} <span class="tag">chronométré</span>{% endif %}
+        <span class="muted">({{ g.chs | length }})</span>
+        <button type="button" class="link" data-check-all>tout cocher</button></summary>
+      {% for c in g.chs %}
+      <label class="choice"><input type="checkbox" name="challenge_id" value="{{ c.id }}" {% if c.id in chosen %}checked{% endif %}>
+        {{ c.title }} <span class="muted">· {{ c.points }} pt{% if c.visibility == "event" %} · réservé aux events{% endif %}</span></label>
+      {% endfor %}
+    </details>
+    {% else %}<span class="muted">Aucun challenge indexé.</span>{% endfor %}
+  </fieldset>
+  <button type="submit">Enregistrer</button>
+</form>
+{% if event and event.id %}
+<p class="actions"><a href="/teacher/dashboard?event_id={{ event.id }}">Tableau de bord</a> ·
+  <a href="/api/teacher/events/{{ event.id }}/export.csv">Export CSV</a></p>
+<form method="post" action="/teacher/events/{{ event.id }}/delete" class="inline" data-confirm="Supprimer cet event ?">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button type="submit" class="secondary">Supprimer l'event</button>
+  <span class="muted">Impossible une fois que des réponses ont été reçues.</span>
+</form>
+{% endif %}
+<script src="{{ static("teacher.js") }}" defer></script>
+{% endblock %}

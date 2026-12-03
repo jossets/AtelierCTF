@@ -1,0 +1,14 @@
+# MariaDB de la cible ctf-metasploit-lab : accessible sur le réseau de l'étudiant, empreinte mémoire minimale.
+[mysqld]
+bind-address            = 0.0.0.0
+port                    = 3306
+skip-name-resolve
+# Ni lecture ni écriture de fichiers depuis SQL : un compte SQL ne doit pas lire les flags des autres services.
+secure-file-priv        = /var/lib/mysql-files
+local-infile            = 0
+performance_schema      = OFF
+innodb_buffer_pool_size = 16M
+key_buffer_size         = 1M
+max_connections         = 40
+skip-log-bin
+expire_logs_days        = 0

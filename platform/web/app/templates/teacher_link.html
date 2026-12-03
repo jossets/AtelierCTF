@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Lien – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ '/teacher/classes/' ~ back if back else '/teacher' }}">← Retour</a></p>
+<h1>{{ "Lien d'activation" if purpose == "activation" else "Lien de réinitialisation" }}</h1>
+<p>Pour <strong>{{ target.name }}</strong> ({{ target.email }}). Valable jusqu'au {{ expires.strftime("%d/%m/%Y %H:%M") }} (UTC), à usage unique.
+  {% if queued %}Il est aussi envoyé par e-mail.{% endif %}</p>
+<p class="error">Ce lien ne sera plus affiché.</p>
+<input readonly value="{{ link }}" size="70" onfocus="this.select()">
+{% endblock %}

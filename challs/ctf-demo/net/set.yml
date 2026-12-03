@@ -1,0 +1,6 @@
+id: ctf-demo-net
+theme: Demo
+category: Network protocol
+label: Network protocol
+legacy:
+  cfg: ctf-demo/net/challenges.cfg

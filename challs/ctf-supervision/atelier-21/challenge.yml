@@ -1,0 +1,11 @@
+id: ctf-supervision-atelier-21
+title:
+  fr: Scapy
+category: Supervision
+points: 1
+visibility: public
+order: 290
+validation:
+  type: none
+legacy:
+  section: Atelier-21

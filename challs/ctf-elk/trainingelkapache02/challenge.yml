@@ -1,0 +1,12 @@
+id: ctf-elk-trainingelkapache02
+title:
+  fr: Discover 4
+category: TrainingELK
+points: 1
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag: '482'
+legacy:
+  section: TrainingELKApache02

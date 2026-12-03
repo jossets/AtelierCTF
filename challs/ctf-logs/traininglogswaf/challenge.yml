@@ -1,0 +1,13 @@
+id: ctf-logs-traininglogswaf
+title:
+  fr: Waf
+category: TrainingLogs
+points: 1
+visibility: public
+order: 190
+validation:
+  type: none
+files:
+- waf-access.log
+legacy:
+  section: TrainingLogsWaf

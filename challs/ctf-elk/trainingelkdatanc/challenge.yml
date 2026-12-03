@@ -1,0 +1,20 @@
+id: ctf-elk-trainingelkdatanc
+title:
+  fr: Collect
+category: TrainingELK
+points: 1
+visibility: public
+order: 180
+validation:
+  type: qcm
+  choices:
+  - text: Oui, le champ timestamp est extrait
+    correct: false
+  - text: Des meta données ont été ajoutées mais les champs ne sont pas extraits
+    correct: true
+  - text: Tout est brut
+    correct: false
+files:
+- logs/proxifier.log
+legacy:
+  section: TrainingELKDataNc

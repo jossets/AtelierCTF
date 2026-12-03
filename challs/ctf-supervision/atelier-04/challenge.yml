@@ -1,0 +1,12 @@
+id: ctf-supervision-atelier-04
+title:
+  fr: logs ssh
+category: Supervision
+points: 1
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: /var/log/auth.log
+legacy:
+  section: Atelier-04

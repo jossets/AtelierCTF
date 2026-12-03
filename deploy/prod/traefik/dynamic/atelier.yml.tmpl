@@ -1,0 +1,57 @@
+# Configuration dynamique fixe de Traefik en production (provider file).
+# Modèle : deploy.py remplace __PLATFORM_HOST__ et __LAB_DOMAIN__ et l'installe dans /opt/atelierctf/traefik/dynamic/.
+# Les routeurs des instances viennent de l'agent (provider HTTP : GET /traefik/config), jamais du socket Docker.
+
+http:
+  middlewares:
+    # Contrôle d'accès de chaque requête vers une instance (docs/specs.md §6.3).
+    atelier-auth:
+      forwardAuth:
+        address: "http://web:8000/_forward_auth"
+        trustForwardHeader: false   # X-Forwarded-* recalculés par Traefik, jamais repris du client
+        maxResponseBodySize: 65536
+
+    # Réponses des instances : Service-Worker-Allowed supprimé (voir docs/specs.md §6.3).
+    atelier-lab-headers:
+      headers:
+        customResponseHeaders:
+          Service-Worker-Allowed: ""
+
+    # Plateforme : HTTPS obligatoire (HSTS limité à l'hôte de la plateforme : les labs sont des challenges).
+    atelier-platform-headers:
+      headers:
+        stsSeconds: 31536000
+        stsIncludeSubdomains: false
+
+    atelier-to-platform:
+      redirectRegex:
+        regex: "^https?://[^/]+/(.*)"
+        replacement: "https://__PLATFORM_HOST__/${1}"
+        permanent: true
+
+  routers:
+    atelier-platform:
+      rule: "Host(`__PLATFORM_HOST__`)"
+      entryPoints: [websecure]
+      service: atelier-web
+      middlewares: [atelier-platform-headers]
+
+    # L'apex et www renvoient vers la plateforme.
+    atelier-apex:
+      rule: "Host(`__LAB_DOMAIN__`) || Host(`www.__LAB_DOMAIN__`)"
+      entryPoints: [websecure]
+      service: atelier-web
+      middlewares: [atelier-to-platform]
+
+    # Échange du ticket contre le cookie de l'instance, sur l'hôte de l'instance.
+    atelier-ticket:
+      rule: "Path(`/_atelier_auth`)"
+      priority: 10000
+      entryPoints: [websecure]
+      service: atelier-web
+
+  services:
+    atelier-web:
+      loadBalancer:
+        servers:
+          - url: "http://web:8000"

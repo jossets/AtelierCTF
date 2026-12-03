@@ -1,0 +1,18 @@
+id: ctf-elk-trainingelkoverview01
+title:
+  fr: ELK 1
+category: TrainingELK
+points: 1
+visibility: public
+order: 20
+validation:
+  type: qcm
+  choices:
+  - text: Vrai
+    correct: true
+  - text: Faux
+    correct: false
+  - text: Ca dépend
+    correct: false
+legacy:
+  section: TrainingELKOverview01

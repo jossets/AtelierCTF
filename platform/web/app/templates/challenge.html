@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – AtelierCTF{% endblock %}
+{% block main_class %}cells{% endblock %}
+{% block content %}
+<section class="cell">
+<p class="muted crumbs"><a href="/sets/{{ ch.set_id | urlencode }}#c-{{ ch.id | urlencode }}">← {{ ch.set.label or ch.set_id }}</a></p>
+<h1>{{ title }} {% if solved %}<span class="tag ok">résolu</span>{% elif submitted %}<span class="tag">soumis</span>{% endif %}</h1>
+{% if event %}<p class="info">{{ event.name }} : {{ "examen" if exam_qcm or event.mode.value == "examen" else "atelier" }} en cours, jusqu'à {{ event.ends_at.strftime("%d/%m/%Y %H:%M") }} (UTC).</p>{% endif %}
+<p class="muted">{{ ch.points }} point{{ "s" if ch.points > 1 }}{% if max_attempts %} · {{ attempts }}/{{ max_attempts }} tentative{{ "s" if max_attempts > 1 }}{% endif %}</p>
+
+{% if plan %}
+<h2>Instance</h2>
+{% if instance %}
+  {% with inst = instance, back = "/c/" ~ (ch.id | urlencode) %}{% include "_instance.html" %}{% endwith %}
+{% elif not agent_enabled %}
+  <p class="muted">Les instances ne sont pas activées sur cette plateforme.</p>
+{% elif plan.shared %}
+  <p class="muted">Instance partagée, démarrée par l'enseignant.</p>
+{% else %}
+  <form method="post" action="/c/{{ ch.id | urlencode }}/instance" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit">Lancer l'instance</button>
+    <span class="muted">durée de vie {{ plan.ttl // 60 }} min, prolongeable</span>
+  </form>
+{% endif %}
+{% endif %}
+
+{% with back = "" %}{% include "_challenge_body.html" %}{% endwith %}
+</section>
+{% endblock %}

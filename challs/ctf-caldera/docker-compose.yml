@@ -1,0 +1,12 @@
+#
+#
+# La valeur de PORT_SSH est définie dans .env
+#
+version: "3"
+
+services:
+
+  buffer:
+    build: build/. 
+    image: ctf-caldera
+

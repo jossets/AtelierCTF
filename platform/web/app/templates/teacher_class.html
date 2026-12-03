@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ cls.name }} – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher">← Gestion</a></p>
+<h1>{{ cls.name }}</h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<p class="actions"><a href="/teacher/dashboard?class_id={{ cls.id }}">Tableau de bord</a> ·
+  <a href="/api/teacher/classes/{{ cls.id }}/export.csv">Export CSV (hors event)</a></p>
+
+<h2>Inscription libre</h2>
+<form method="post" action="/teacher/classes/{{ cls.id }}/join-code" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <p>{% if cls.join_code %}Code de classe : <code>{{ cls.join_code }}</code>{% else %}Aucun code : les étudiants ne peuvent pas s'inscrire seuls.{% endif %}</p>
+  <div class="actions">
+    <button type="submit" name="action" value="on" class="secondary">{{ "Générer un nouveau code" if cls.join_code else "Activer un code" }}</button>
+    {% if cls.join_code %}<button type="submit" name="action" value="off" class="secondary">Désactiver</button>{% endif %}
+  </div>
+</form>
+
+<h2>Importer des comptes</h2>
+<form method="post" action="/teacher/classes/{{ cls.id }}/import?csrf_token={{ csrf_token | urlencode }}" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Fichier CSV <code>nom,email</code> (une ligne par étudiant, {{ max_mb }} Mo au plus)
+    <input type="file" name="file" accept=".csv,text/csv,text/plain" required></label>
+  <label class="choice"><input type="checkbox" name="send_email" value="1"> Envoyer les liens d'activation par e-mail (si l'envoi est configuré)</label>
+  <button type="submit">Importer</button>
+</form>
+
+<h2>{{ members | length }} étudiant{{ "s" if members | length > 1 }}</h2>
+<table class="list">
+  {% for m in members %}
+  <tr><td>{{ m.name }}</td><td class="muted">{{ m.email }}</td>
+    <td>{% if m.role.value == "teacher" %}enseignant{% elif m.password_hash is none %}pas encore activé{% else %}actif{% endif %}</td>
+    <td><form method="post" action="/teacher/users/{{ m.id }}/reset-link" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="back" value="{{ cls.id }}">
+      <button type="submit" class="link">{{ "lien d'activation" if m.password_hash is none else "lien de réinitialisation" }}</button></form></td></tr>
+  {% else %}<tr><td class="muted">Aucun étudiant.</td></tr>{% endfor %}
+</table>
+{% endblock %}

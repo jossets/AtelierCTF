@@ -1,0 +1,18 @@
+id: ctf-supervision-qcm-conformite-01
+title:
+  fr: QCM réponses multiples
+category: Supervision
+points: 1
+visibility: public
+order: 30
+validation:
+  type: qcm
+  choices:
+  - text: Une notification d'incident majeur sous 24h
+    correct: true
+  - text: Une obligation de sécurité pour les entités essentielles
+    correct: true
+  - text: Une certification obligatoire pour toutes les entreprises européennes
+    correct: false
+legacy:
+  section: QCM-Conformite-01

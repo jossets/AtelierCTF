@@ -1,0 +1,12 @@
+id: ctf-demo-tcp-server
+theme: Demo
+category: TCPServer
+label: Serveur tcp
+box: ctf-demo-tcp-server
+boxes:
+  ctf-demo-tcp-server:
+    services:
+      main:
+        image: ctf-demo-tcp-server
+legacy:
+  cfg: ctf-demo/tcp-server/challenges.cfg

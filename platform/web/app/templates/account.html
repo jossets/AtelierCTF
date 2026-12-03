@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Mon compte – AtelierCTF{% endblock %}
+{% block content %}
+<h1>Mon compte</h1>
+<p>{{ user.name }} – {{ user.email }}{% if user.role.value == "teacher" %} – enseignant{% endif %}</p>
+<h2>Langue des sujets</h2>
+<form method="post" action="/account/locale" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Langue <select name="lang">
+    <option value="fr" {% if user.locale == "fr" %}selected{% endif %}>Français</option>
+    <option value="en" {% if user.locale == "en" %}selected{% endif %}>English</option>
+  </select></label>
+  <button type="submit">Enregistrer</button>
+</form>
+<h2>Changer de mot de passe</h2>
+<form method="post" action="/account/password" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="email" name="username" value="{{ user.email }}" autocomplete="username" hidden readonly>
+  <label>Mot de passe actuel <input type="password" name="current" required autocomplete="current-password"></label>
+  <label>Nouveau mot de passe <input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <label>Confirmation <input type="password" name="password2" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+  <button type="submit">Modifier</button>
+</form>
+{% endblock %}

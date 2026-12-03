@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Questionnaires – AtelierCTF{% endblock %}
+{% block content %}
+<p class="muted"><a href="/teacher">← Gestion</a></p>
+<h1>Questionnaires chronométrés</h1>
+{% if notice %}<p class="info" role="status">{{ notice }}</p>{% endif %}
+<table class="list">
+  <tr><th>Questionnaire</th><th>Durée</th><th class="num">Tentatives</th></tr>
+  {% for s in sets %}<tr><td>{{ s.label or s.id }}</td><td>{{ s.quiz_duration // 60 }} min</td><td class="num">{{ counts.get(s.id, 0) }}</td></tr>
+  {% else %}<tr><td class="muted">Aucun jeu chronométré.</td></tr>{% endfor %}
+</table>
+<h2>Réinitialiser</h2>
+<p class="muted">Les réponses sont archivées, les points du questionnaire retirés, et l'étudiant peut recommencer.
+  Une tentative en cours est arrêtée sans être corrigée.</p>
+<form method="post" action="/teacher/quiz/reset" class="card" data-confirm="Réinitialiser ce questionnaire ?">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Questionnaire
+    <select name="set_id" required>{% for s in sets %}<option value="{{ s.id }}" {% if s.id == set_id %}selected{% endif %}>{{ s.label or s.id }}</option>{% endfor %}</select></label>
+  <label>Classe entière
+    <select name="class_id"><option value="">—</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+  <label>et/ou étudiants (un e-mail par ligne) <textarea name="emails" rows="3"></textarea></label>
+  <label>Tentatives de l'event
+    <select name="event_id"><option value="">Hors event</option>{% for e in events %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}</select></label>
+  <button type="submit" {% if not sets %}disabled{% endif %}>Réinitialiser</button>
+</form>
+<script src="{{ static("teacher.js") }}" defer></script>
+{% endblock %}

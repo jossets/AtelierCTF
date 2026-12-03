@@ -1,0 +1,11 @@
+id: ctf-elk-trainingelkfilebeat2
+title:
+  fr: Filebeat Setup
+category: TrainingELK
+points: 1
+visibility: public
+order: 200
+validation:
+  type: none
+legacy:
+  section: TrainingELKFilebeat2

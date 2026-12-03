@@ -1,0 +1,10 @@
+version: '3'
+
+
+
+services:
+  demo-web-flag-dynamic:
+    build: build/.
+    image: ctf-demo-web-flag-dynamic
+
+    

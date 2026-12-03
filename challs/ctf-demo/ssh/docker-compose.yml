@@ -1,0 +1,8 @@
+version: "3"
+
+services:
+  ctf-demo-ssh:
+    build: build/. 
+    image: ctf-demo-ssh
+
+

@@ -1,0 +1,15 @@
+id: ctf-demo-nginx
+theme: Demo
+category: Nginx
+label: Serveur web nginx
+box: ctf-demo-nginx
+boxes:
+  ctf-demo-nginx:
+    services:
+      main:
+        image: ctf-demo-nginx
+        http:
+          port: 80
+          route: path
+legacy:
+  cfg: ctf-demo/nginx/challenges.cfg

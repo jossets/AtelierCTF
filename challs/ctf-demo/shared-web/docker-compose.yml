@@ -1,0 +1,22 @@
+version: '3'
+
+
+
+services:
+  demo-nginx:
+    build: build/.
+    image: ctf-demo-shared-web
+    container_name: ctf-demo-shared-web
+    networks:
+      - traefik_challsLAN
+    labels:
+      - "traefik.enable=true"
+      - "traefik.frontend.rule=PathPrefix:/ctf-demo-shared-web/;ReplacePathRegex: ^/ctf-demo-shared-web/(.*) /$$1"
+      - "traefik.port=80"
+      - "traefik.docker.network=webserver_webLAN"
+
+
+
+networks:
+  traefik_challsLAN:
+    external: true
