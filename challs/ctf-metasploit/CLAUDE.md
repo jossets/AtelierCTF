@@ -239,6 +239,7 @@ docker build -t ctf-metasploit-lab:0.2.0 build/
 - Images Docker : tags figés, pas de `latest`.
 - Scripts bash / fichiers lus dans les conteneurs : fins de ligne **LF** (vérifié sur `build/`).
 - Pas de secrets commités. Commits et PR **seulement sur demande**, sur la branche dédiée.
-- Modèle : **Opus 5.5 / high** pour les étapes 5 (sécurité) et l'ajout `read_only`/`tmpfs` à l'agent
-  (déjà faites) ; **Sonnet 5.5 / medium** pour 6 (fait) et 7 (reste à faire — contenu courant). Signaler
-  en une ligne, avant de commencer, si le modèle actif diffère.
+- Modèle : **Opus 5.5 / high** pour les étapes 5 (sécurité) et l'ajout `read_only`/`tmpfs` à l'agent ;
+  **Sonnet 5.5 / medium** pour 6 et 7 (contenu courant). **Les 7 étapes sont faites** — ceci reste pour la
+  prochaine tâche sur cet atelier (correction de bug, nouveau challenge…). Signaler en une ligne, avant
+  de commencer, si le modèle actif diffère.
