@@ -1,0 +1,3 @@
+# Fichiers copiés tels quels dans des conteneurs Linux : toujours LF, même si core.autocrlf=true
+# convertit en CRLF à la sortie du dépôt sous Windows (voir CLAUDE.md, « Conventions »).
+tools/ctf-debian-xterm/bashrc text eol=lf
