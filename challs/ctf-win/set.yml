@@ -1,0 +1,9 @@
+# Pas de box/boxes : ces challenges tournent sur des VM Windows provisionnées à la main par l'enseignant
+# (OVA importé hors plateforme), pas sur un service Docker géré par l'agent. Décision du 2026-12-03 : rester
+# ainsi pour l'instant plutôt que d'étendre l'agent à un hyperviseur (voir docs/specs.md si ça change).
+id: ctf-win
+theme: Windows
+category: Windows
+label: Exploitation de machines Windows
+legacy:
+  cfg: ctf-win/challenges.cfg
