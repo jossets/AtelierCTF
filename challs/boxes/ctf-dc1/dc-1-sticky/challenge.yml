@@ -1,0 +1,14 @@
+id: ctf-dc1-dc-1-sticky
+title:
+  fr: SUID Bit
+category: DC-1
+points: 5
+visibility: public
+order: 120
+validation:
+  type: flag
+  flag:
+  - '@DCAU7'
+  - DCAU7
+legacy:
+  section: DC-1-sticky

@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-sources
+title:
+  fr: HTML Comment
+category: MrRobot
+points: 5
+visibility: public
+order: 30
+validation:
+  type: flag
+  flag: you are not alone
+legacy:
+  section: MrRobot-sources

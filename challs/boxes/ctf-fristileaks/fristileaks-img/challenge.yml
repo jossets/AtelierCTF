@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-img
+title:
+  fr: image
+category: Fristileaks
+points: 5
+visibility: public
+order: 90
+validation:
+  type: flag
+  flag: keKkeKKeKKeKkEkkEk
+legacy:
+  section: Fristileaks-img

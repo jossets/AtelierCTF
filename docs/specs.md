@@ -184,6 +184,7 @@ order: 10
 validation:
   type: flag                    # flag | qcm | none (contenu de cours)
   flag: ESNA_demo_nginx         # flag statique, OU :
+  # flag: [ESNA_demo_nginx, esna_demo_nginx]   # plusieurs réponses acceptées (variantes de casse/format), OU :
   # dynamic: true               # flag = préfixe + HMAC(secret, user_id + id), injecté dans le conteneur
   # prefix: ESNA_demo_nginx_
   # qcm: voir 5.4

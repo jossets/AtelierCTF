@@ -77,7 +77,7 @@ def test_answer_from_set_page_returns_to_the_cell(live):
     assert 'class="error"' in r.text
     r = form(live, "/c/jeu-a/answer", flag="FLAG_OK", back="set")
     assert "+5 pt" in r.text and 'class="cell solved" id="c-jeu-a"' in r.text
-    assert "1/3 résolu" in r.text
+    assert "1/4 résolu" in r.text
     # Depuis la page du challenge seul, comportement inchangé
     r = form(live, "/c/jeu-b/answer", choice=["0", "2"])
     assert r.status_code == 200 and 'id="c-jeu-a"' not in r.text
@@ -207,7 +207,7 @@ def test_static_urls_are_versioned_and_cached(live):
 def test_set_cells_can_be_folded_and_start_open(live):
     login(live)
     page = live.get("/sets/jeu").text
-    assert page.count("data-cell-toggle") == 3 and 'aria-expanded="true"' in page
+    assert page.count("data-cell-toggle") == 4 and 'aria-expanded="true"' in page
     assert "folded" not in page                                            # tout est déplié par défaut
     assert 'aria-controls="b-1"' in page and 'id="b-1"' in page and "data-fold-all" in page
     assert '<ol class="toc">' in page and '<span class="num">01</span>' in page

@@ -12,7 +12,7 @@ from tests.test_auth import add_user, csrf, db, login, make_client  # noqa: F401
 @pytest.fixture
 def challs(tmp_path):
     root = tmp_path / "challs"
-    for d in ("jeu/a", "jeu/b", "jeu/c", "quiz/q"):
+    for d in ("jeu/a", "jeu/b", "jeu/c", "jeu/d", "quiz/q"):
         (root / d).mkdir(parents=True)
     (root / "jeu" / "set.yml").write_text("id: jeu\ntheme: T\nlabel: Mon jeu\n", encoding="utf-8")
     (root / "jeu" / "README.fr.md").write_text("Intro **gras** <script>alert(1)</script>", encoding="utf-8")
@@ -30,6 +30,9 @@ def challs(tmp_path):
     (root / "jeu" / "c" / "challenge.yml").write_text(
         "id: jeu-c\ntitle: {fr: Dynamique}\npoints: 1\nvalidation: {type: flag, dynamic: true, prefix: X_}\n",
         encoding="utf-8")
+    (root / "jeu" / "d" / "challenge.yml").write_text(
+        "id: jeu-d\ntitle: {fr: Alternatives}\npoints: 3\n"
+        "validation: {type: flag, flag: [Alt, AUTRE_FORME]}\n", encoding="utf-8")
     (root / "quiz" / "set.yml").write_text("id: quiz\nquiz: {duration: 240}\n", encoding="utf-8")
     (root / "quiz" / "q" / "challenge.yml").write_text(
         "id: quiz-q\ntitle: {fr: Q}\npoints: 1\nvalidation: {type: flag, flag: Z}\n", encoding="utf-8")
@@ -63,7 +66,7 @@ def test_pages_require_login(make_client, challs):  # noqa: F811
 
 def test_catalogue_and_statement_rendering(student):
     home = student.get("/").text
-    assert "Mon jeu" in home and "0/3" in home and "chronométré" in home
+    assert "Mon jeu" in home and "0/4" in home and "chronométré" in home
     page = student.get("/sets/jeu").text
     assert "<strong>gras</strong>" in page and "<script>alert(1)</script>" not in page  # HTML brut neutralisé
     ch = student.get("/c/jeu-a").text
@@ -85,6 +88,12 @@ def test_flag_flow_scores_once(student):
     with db(student) as s:
         assert [x.correct for x in s.scalars(select(Submission).order_by(Submission.id))] == [False, True]
     assert "Votre score : <strong>5</strong>" in student.get("/").text
+
+
+def test_flag_accepts_any_listed_alternative(student):
+    assert "Flag incorrect" in answer(student, "jeu-d", flag="autre chose").text
+    assert "Bravo" in answer(student, "jeu-d", flag="AUTRE_FORME").text
+    assert [s.points for s in solves(student)] == [3]
 
 
 def test_qcm_exact_set_and_max_attempts(student):

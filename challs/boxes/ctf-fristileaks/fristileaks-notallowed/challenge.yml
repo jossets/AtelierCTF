@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-notallowed
+title:
+  fr: notallowed
+category: Fristileaks
+points: 5
+visibility: public
+order: 110
+validation:
+  type: flag
+  flag: png,jpg,gif
+legacy:
+  section: Fristileaks-notallowed

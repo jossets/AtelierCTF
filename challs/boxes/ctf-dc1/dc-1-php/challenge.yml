@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-php
+title:
+  fr: Commandes PHP
+category: DC-1
+points: 5
+visibility: public
+order: 70
+validation:
+  type: flag
+  flag: www-data
+legacy:
+  section: DC-1-php

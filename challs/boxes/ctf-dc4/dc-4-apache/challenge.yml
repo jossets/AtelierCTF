@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-apache
+title:
+  fr: NGinx version
+category: DC-4
+points: 5
+visibility: public
+order: 20
+validation:
+  type: flag
+  flag: 1.15.10
+legacy:
+  section: DC-4-apache

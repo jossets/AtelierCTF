@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-flag4
+title:
+  fr: Encore un flag
+category: DC-1
+points: 5
+visibility: public
+order: 80
+validation:
+  type: flag
+  flag: flag4
+legacy:
+  section: DC-1-flag4

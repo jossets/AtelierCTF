@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-base64
+title:
+  fr: base64
+category: Fristileaks
+points: 5
+visibility: public
+order: 70
+validation:
+  type: flag
+  flag: iVB
+legacy:
+  section: Fristileaks-base64

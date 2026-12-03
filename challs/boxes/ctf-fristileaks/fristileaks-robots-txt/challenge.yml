@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-robots-txt
+title:
+  fr: Robots.txt
+category: Fristileaks
+points: 5
+visibility: public
+order: 40
+validation:
+  type: flag
+  flag: '3'
+legacy:
+  section: Fristileaks-robots.txt

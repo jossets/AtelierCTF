@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-nmap
+title:
+  fr: Nmap
+category: Fristileaks
+points: 5
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: '80'
+legacy:
+  section: Fristileaks-nmap

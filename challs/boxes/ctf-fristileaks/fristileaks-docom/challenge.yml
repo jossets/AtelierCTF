@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-docom
+title:
+  fr: Secret Admin Stuff
+category: Fristileaks
+points: 5
+visibility: public
+order: 240
+validation:
+  type: flag
+  flag: doCom
+legacy:
+  section: Fristileaks-docom

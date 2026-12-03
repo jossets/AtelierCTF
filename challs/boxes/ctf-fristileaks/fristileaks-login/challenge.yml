@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-login
+title:
+  fr: login
+category: Fristileaks
+points: 5
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: upload.php
+legacy:
+  section: Fristileaks-login

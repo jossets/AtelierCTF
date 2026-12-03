@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-charles-ajout-compte
+title:
+  fr: /etc/passwd
+category: DC-4
+points: 5
+visibility: public
+order: 250
+validation:
+  type: flag
+  flag: Well Done!!!!
+legacy:
+  section: DC-4-charles-ajout-compte

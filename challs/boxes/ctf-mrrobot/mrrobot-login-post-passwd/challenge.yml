@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-login-post-passwd
+title:
+  fr: Login - Curl Password
+category: MrRobot
+points: 5
+visibility: public
+order: 210
+validation:
+  type: flag
+  flag: ER28-0652
+legacy:
+  section: MrRobot-login-post-passwd

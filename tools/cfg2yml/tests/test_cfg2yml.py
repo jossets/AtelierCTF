@@ -91,6 +91,25 @@ description:
     assert gen.files[Path("f/README.fr.md")] == "énoncé\n"
 
 
+def test_multiple_flags_become_a_list(tmp_path):
+    cfg = "[Intro]\n[F]\nname: Multi\nvalue: 5\nflag: Elliot\nflag2: elliot\nflag3: ELLIOT\ndescription:\n    x\n"
+    gen, rep = convert(tmp_path, cfg)
+    assert load(gen, "f/challenge.yml")["validation"] == {"type": "flag", "flag": ["Elliot", "elliot", "ELLIOT"]}
+    assert any("réponses alternatives" in m for _, _, m in rep.items)
+
+
+def test_single_flag_stays_a_string(tmp_path):
+    cfg = "[Intro]\n[F]\nname: Un\nvalue: 5\nflag: ESNA_x\ndescription:\n    x\n"
+    gen, rep = convert(tmp_path, cfg)
+    assert load(gen, "f/challenge.yml")["validation"] == {"type": "flag", "flag": "ESNA_x"}
+
+
+def test_duplicate_flag_values_are_deduped(tmp_path):
+    cfg = "[Intro]\n[F]\nname: Dup\nvalue: 5\nflag: x\nflag2: x\ndescription:\n    x\n"
+    gen, rep = convert(tmp_path, cfg)
+    assert load(gen, "f/challenge.yml")["validation"] == {"type": "flag", "flag": "x"}
+
+
 def test_dynamic_flag(tmp_path):
     cfg = "[Intro]\n[C]\nname: d\nflag_type: dynamic\nflag_location: /x\nflag: PRE_XXXX\n"
     gen, rep = convert(tmp_path, cfg)

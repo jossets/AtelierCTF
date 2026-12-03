@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-message2
+title:
+  fr: Message 2
+category: Fristileaks
+points: 5
+visibility: public
+order: 190
+validation:
+  type: flag
+  flag: notes.txt
+legacy:
+  section: Fristileaks-message2

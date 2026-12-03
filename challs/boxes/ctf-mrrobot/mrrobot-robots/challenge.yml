@@ -1,0 +1,14 @@
+id: ctf-mrrobot-mrrobot-robots
+title:
+  fr: robots.txt
+category: MrRobot
+points: 5
+visibility: public
+order: 70
+validation:
+  type: flag
+  flag:
+  - fsocity
+  - 073403c8a58a1f80d943455fb30724b9
+legacy:
+  section: MrRobot-robots

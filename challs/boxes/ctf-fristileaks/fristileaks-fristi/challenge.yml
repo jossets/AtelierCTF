@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-fristi
+title:
+  fr: fristi
+category: Fristileaks
+points: 5
+visibility: public
+order: 50
+validation:
+  type: flag
+  flag: fristi
+legacy:
+  section: Fristileaks-fristi

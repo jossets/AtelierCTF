@@ -1,0 +1,14 @@
+id: ctf-mrrobot-mrrobot-wordpress
+title:
+  fr: CMS site
+category: MrRobot
+points: 5
+visibility: public
+order: 40
+validation:
+  type: flag
+  flag: wordpress
+hints:
+- fr: <description>Just another xxxxx site</description>
+legacy:
+  section: MrRobot-wordpress

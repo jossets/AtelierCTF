@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-nmap
+title:
+  fr: Nmap
+category: MrRobot
+points: 5
+visibility: public
+order: 10
+validation:
+  type: flag
+  flag: 80:443
+legacy:
+  section: MrRobot-nmap

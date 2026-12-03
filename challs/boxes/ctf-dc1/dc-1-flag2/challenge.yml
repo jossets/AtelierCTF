@@ -1,0 +1,12 @@
+id: ctf-dc1-dc-1-flag2
+title:
+  fr: Flag 2
+category: DC-1
+points: 5
+visibility: public
+order: 130
+validation:
+  type: flag
+  flag: R0ck3t
+legacy:
+  section: DC-1-flag2

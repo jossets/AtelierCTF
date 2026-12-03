@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-decodeadmin
+title:
+  fr: Decode admin
+category: Fristileaks
+points: 5
+visibility: public
+order: 210
+validation:
+  type: flag
+  flag: thisisalsopw123
+legacy:
+  section: Fristileaks-decodeadmin

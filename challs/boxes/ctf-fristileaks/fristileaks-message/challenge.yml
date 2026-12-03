@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-message
+title:
+  fr: Message
+category: Fristileaks
+points: 5
+visibility: public
+order: 180
+validation:
+  type: flag
+  flag: jerry
+legacy:
+  section: Fristileaks-message

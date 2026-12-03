@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-hydra
+title:
+  fr: Ssh bruteforce avec hydra
+category: DC-4
+points: 5
+visibility: public
+order: 170
+validation:
+  type: flag
+  flag: jibril04
+legacy:
+  section: DC-4-hydra

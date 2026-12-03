@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-login-form
+title:
+  fr: Login - Analyse du Form
+category: MrRobot
+points: 5
+visibility: public
+order: 160
+validation:
+  type: flag
+  flag: log
+legacy:
+  section: MrRobot-login-form

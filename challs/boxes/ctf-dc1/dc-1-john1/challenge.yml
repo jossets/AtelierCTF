@@ -1,0 +1,14 @@
+id: ctf-dc1-dc-1-john1
+title:
+  fr: John 1
+category: DC-1
+points: 5
+visibility: public
+order: 150
+validation:
+  type: flag
+  flag: MyPassword
+files:
+- MyRockyou.txt
+legacy:
+  section: DC-1-john1

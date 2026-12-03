@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-nikto
+title:
+  fr: Nikto
+category: MrRobot
+points: 5
+visibility: public
+order: 140
+validation:
+  type: flag
+  flag: wp-login.php
+legacy:
+  section: MrRobot-nikto

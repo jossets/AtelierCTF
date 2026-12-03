@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-form-post
+title:
+  fr: 'Formulaire HTML : Méthode Get ou Post'
+category: DC-4
+points: 5
+visibility: public
+order: 60
+validation:
+  type: flag
+  flag: post
+legacy:
+  section: DC-4-form-post

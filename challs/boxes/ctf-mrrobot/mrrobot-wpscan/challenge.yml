@@ -1,0 +1,12 @@
+id: ctf-mrrobot-mrrobot-wpscan
+title:
+  fr: Wpscan
+category: MrRobot
+points: 5
+visibility: public
+order: 110
+validation:
+  type: flag
+  flag: twentyfifteen
+legacy:
+  section: MrRobot-wpscan

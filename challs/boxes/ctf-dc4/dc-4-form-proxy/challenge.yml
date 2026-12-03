@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-form-proxy
+title:
+  fr: Mon petit proxy
+category: DC-4
+points: 5
+visibility: public
+order: 130
+validation:
+  type: flag
+  flag: 4.9.0-3-686
+legacy:
+  section: DC-4-form-proxy

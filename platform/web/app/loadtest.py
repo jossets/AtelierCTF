@@ -33,7 +33,7 @@ from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
 from .instances import active_instances, box_plan, stop as stop_instance
 from .models import InstanceKind, SchoolClass, User, ValidationType
-from .play import visible_challenges
+from .play import _accepted_flags, visible_challenges
 from .security import dynamic_flag
 
 PASSWORD = "ChargeAtelier-2026!"
@@ -99,7 +99,7 @@ def build_plan(db, settings: Settings) -> list[Atelier]:
         ateliers[ch.set_id].challenges.append(ChallengeInfo(
             id=ch.id, box=plan.box if (plan is not None and not plan.shared) else None,
             dynamic=bool(v.get("dynamic")), prefix=str(v.get("prefix", "")),
-            static_flag=str(v.get("flag", "")).strip(),
+            static_flag=next(iter(_accepted_flags(v)), ""),
         ))
     return [ateliers[k] for k in order if ateliers[k].challenges]
 

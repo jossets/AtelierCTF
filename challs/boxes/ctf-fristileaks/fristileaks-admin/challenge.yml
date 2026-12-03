@@ -1,0 +1,12 @@
+id: ctf-fristileaks-fristileaks-admin
+title:
+  fr: admin
+category: Fristileaks
+points: 5
+visibility: public
+order: 60
+validation:
+  type: flag
+  flag: eezeepz
+legacy:
+  section: Fristileaks-admin

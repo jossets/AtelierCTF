@@ -242,6 +242,21 @@ def slugify(value: str) -> str:
     return value.strip("-") or "x"
 
 
+_FLAG_KEY_RE = re.compile(r"^flag\d*$")   # flag, flag1, flag2... (pas flag_type ni flag_location)
+
+
+def _flag_values(f: dict) -> list[str]:
+    """Réponses acceptées pour un challenge : ``flag`` puis les variantes ``flag1``, ``flag2``… dans leur ordre
+    d'apparition dans le fichier, dédupliquées, vides ignorées."""
+    out: list[str] = []
+    for k, v in f.items():
+        if _FLAG_KEY_RE.match(k):
+            v = v.strip()
+            if v and v not in out:
+                out.append(v)
+    return out
+
+
 def unique(slug: str, taken: set[str]) -> str:
     cand, n = slug, 2
     while cand in taken:
@@ -378,7 +393,8 @@ def convert_set(set_dir: Path, rel: Path, provider: dict[str, dict], report: Rep
 
         # validation
         ctype = f.get("type", "").strip().lower()
-        flag = f.get("flag", "").strip()
+        flags = _flag_values(f)   # flag, flag1, flag2... : réponses alternatives (variantes de casse/format)
+        flag = flags[0] if flags else ""
         dynamic = f.get("flag_type", "").strip().lower() == "dynamic"
         validation: dict
         if ctype == "qcm" or "qcm" in f:
@@ -400,8 +416,10 @@ def convert_set(set_dir: Path, rel: Path, provider: dict[str, dict], report: Rep
                 validation["legacy_flag_location"] = f["flag_location"].strip()
             report.warn(w, "flag dynamique : l'image doit lire la variable d'environnement FLAG (plus de remplacement de XXXX)")
             counts["dynamic"] += 1
-        elif flag:
-            validation = {"type": "flag", "flag": flag}
+        elif flags:
+            validation = {"type": "flag", "flag": flags[0] if len(flags) == 1 else flags}
+            if len(flags) > 1:
+                report.info(w, f"{len(flags)} réponses alternatives acceptées (flag/flag1/flag2…)")
             counts["flag"] += 1
         else:
             validation = {"type": "none"}

@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-curl
+title:
+  fr: Curl du site
+category: DC-4
+points: 5
+visibility: public
+order: 40
+validation:
+  type: flag
+  flag: chunked
+legacy:
+  section: DC-4-curl

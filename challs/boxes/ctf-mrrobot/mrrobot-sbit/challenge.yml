@@ -1,0 +1,14 @@
+id: ctf-mrrobot-mrrobot-sbit
+title:
+  fr: Sticky bit
+category: MrRobot
+points: 12
+visibility: public
+order: 320
+validation:
+  type: flag
+  flag:
+  - nmap
+  - /usr/local/bin/nmap
+legacy:
+  section: MrRobot-sbit

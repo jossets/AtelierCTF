@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-enum1
+title:
+  fr: Enumeration - liste des comptes
+category: DC-4
+points: 5
+visibility: public
+order: 150
+validation:
+  type: flag
+  flag: charles:jim:sam
+legacy:
+  section: DC-4-enum1

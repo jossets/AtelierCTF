@@ -282,6 +282,13 @@ def _store_exam_qcm(db: Session, user: User, ch: Challenge, eid: int | None, cor
     return Outcome("submitted", "Réponse enregistrée. Vous pouvez la modifier jusqu'à la fin de l'examen.")
 
 
+def _accepted_flags(spec: dict) -> list[str]:
+    """``validation.flag`` : une chaîne, ou une liste de réponses alternatives (variantes de casse/format)."""
+    raw = spec.get("flag", "")
+    values = raw if isinstance(raw, list) else [raw]
+    return [str(v).strip() for v in values if str(v).strip()]
+
+
 def grade(db: Session, user: User, ch: Challenge, *, flag: str | None = None, choices: list[int] | None = None,
           secret: str = "") -> tuple[bool, SubmissionKind, object] | str:
     """Corrige une réponse sans rien enregistrer : (juste ?, type, valeur à journaliser), ou un message si elle est vide
@@ -294,9 +301,11 @@ def grade(db: Session, user: User, ch: Challenge, *, flag: str | None = None, ch
         if spec.get("dynamic"):
             prefix = str(spec.get("prefix", ""))
             expected = dynamic_flag(secret, user.id, ch.id, prefix) if secret else ""
+            correct = bool(expected) and hmac.compare_digest(answer.encode(), expected.encode())
         else:
-            expected = str(spec.get("flag", "")).strip()
-        correct = bool(expected) and hmac.compare_digest(answer.encode(), expected.encode())
+            # pas de court-circuit : chaque réponse alternative est comparée en temps constant.
+            matches = [hmac.compare_digest(answer.encode(), e.encode()) for e in _accepted_flags(spec)]
+            correct = any(matches)
         stored: object = answer
         if not correct and spec.get("dynamic") and secret:
             owner = _flag_owner(db, secret, ch, answer)

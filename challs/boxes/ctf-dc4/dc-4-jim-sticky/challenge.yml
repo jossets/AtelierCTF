@@ -1,0 +1,12 @@
+id: ctf-dc4-dc-4-jim-sticky
+title:
+  fr: Sticky bit
+category: DC-4
+points: 5
+visibility: public
+order: 190
+validation:
+  type: flag
+  flag: jim
+legacy:
+  section: DC-4-jim-sticky
