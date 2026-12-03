@@ -129,7 +129,16 @@ msf6 > sessions -i 2
 meterpreter > sysinfo
 ```
 
-## Exercice
+## Exercices
 
-[Le challenge ci-dessous](#c-ctf-metasploit-vsftpd-234) lance un vrai service vulnérable : lancez l'instance, puis
-attaquez-la depuis votre xterm avec `msfconsole`.
+Lancez l'instance ci-dessous, puis attaquez-la depuis votre xterm avec `msfconsole` : c'est un vrai service, avec
+cinq cibles distinctes (FTP, SSH, HTTP, IRC, MySQL) sur la même machine. Un ordre possible :
+
+1. Reconnaissance : [SSH](#c-ctf-metasploit-ssh-version), [HTTP](#c-ctf-metasploit-http-version),
+   [balayage de ports](#c-ctf-metasploit-portscan).
+2. FTP : [accès anonyme](#c-ctf-metasploit-ftp-anonymous), [trouver le module vsftpd](#c-ctf-metasploit-vsftpd-module),
+   [l'exploiter](#c-ctf-metasploit-vsftpd-234).
+3. HTTP : [dossier caché](#c-ctf-metasploit-http-hidden).
+4. IRC : [trouver le module UnrealIRCd](#c-ctf-metasploit-irc-module), [l'exploiter](#c-ctf-metasploit-unrealircd).
+5. MySQL : [trouver le mot de passe](#c-ctf-metasploit-mysql-module), [lire la base](#c-ctf-metasploit-mysql).
+6. Post-exploitation : [faire évoluer un shell en Meterpreter](#c-ctf-metasploit-shell-to-meterpreter).

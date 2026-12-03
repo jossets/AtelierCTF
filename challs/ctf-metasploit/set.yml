@@ -5,9 +5,24 @@ label: Metasploit
 box: ctf-metasploit
 boxes:
   ctf-metasploit:
+    ttl: 3600
     services:
       main:
-        image: ctf-metasploit-vsftpd
-        env: { FLAG: "{{ flag }}" }
+        image: ctf-metasploit-lab:0.2.0
+        env: { FLAG: "{{ flag }}", ATELIER_FLAGS: "{{ flags_json }}" }
+        resources: { memory: 512m, cpus: 1, pids: 300 }
+        http: { port: 80, route: path }
+        # Durcissement reproduit depuis build/docker-compose.yml (§6.3) : racine en lecture seule, tmpfs pour les
+        # seuls points d'écriture de la cible. mode : toujours entre guillemets (sinon lu en octal par YAML).
+        read_only: true
+        no_new_privileges: true
+        tmpfs:
+          - { path: /tmp, size: 16m, mode: "1777" }
+          - { path: /run/mysqld, uid: 2005, gid: 2005 }
+          - { path: /var/lib/mysql, size: 256m, uid: 2005, gid: 2005, mode: "0700" }
+          - { path: /home/ftp, uid: 2000, gid: 2000, mode: "0700" }
+          - { path: /home/irc, uid: 2001, gid: 2001, mode: "0700" }
+          - { path: /srv/ftp, uid: 2000, gid: 2000, mode: "0755" }
+          - { path: /var/www/html/hidden, uid: 2004, gid: 2004, mode: "0755" }
 legacy:
   cfg: ctf-metasploit/challenges.cfg

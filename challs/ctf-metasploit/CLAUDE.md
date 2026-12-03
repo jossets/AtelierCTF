@@ -11,9 +11,11 @@ du flag §5.3/§9, agent et réseau §6). Répondre en **français**. Branche de
 
 ## État au moment du handoff
 
-**Étapes 1 à 5 implémentées et testées réellement** (sondes depuis un conteneur client, pas de simple
-`socket.connect()`). L'image **`ctf-metasploit-lab:0.2.0`** se construit et tourne sous les contraintes
-de la spec (`read_only`, `no-new-privileges`, réseau interne). Reste : **étapes 6, 7**.
+**Les 7 étapes sont faites et testées réellement** (sondes depuis un conteneur client, vrai `msfconsole`
+via `tools/ctf-debian-xterm`, puis suite `tests/` automatisée — jamais de simple `socket.connect()` ni de
+résultat deviné). L'image **`ctf-metasploit-lab:0.2.0`** se construit et tourne sous les contraintes de
+la spec (`read_only`, `no-new-privileges`, réseau interne), **via l'agent réel**. Reste à faire : voir
+« Suite » en bas de ce fichier (déploiement/validation prod, pas de travail de code identifié).
 
 Tout le nouveau code vit dans `build/`. L'ancienne proposition externe a été écartée dans
 `build_sav/proposition/` (ne pas la suivre ; stubs non fonctionnels, vieux format). `build_sav/` garde
@@ -32,8 +34,11 @@ ni à son flag**.
   login anonyme (`USER anonymous`/`ftp` + mot de passe quelconque → 230), `PASV` **et** `EPSV`,
   `LIST`/`NLST`, `RETR` (anti-remontée d'arborescence) servant `/srv/ftp` ; **porte dérobée** : un `USER`
   contenant `:)` ouvre un `/bin/sh` sur le port 6200 (fenêtre 30 s), uid `ftp`, sans `-i`.
-- **SSH** [`build/services/ssh/server.py`], port 22 (uid `ssh` 2006) : bannière
-  `SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.10`, identification seule.
+- **SSH** [`build/services/ssh/server.py`], port 22 (uid `ssh` 2006) : identification
+  `SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.10`. **Changé à l'étape 6** : `nmap -sV` ne lit que la
+  bannière, mais `auxiliary/scanner/ssh/ssh_version` (Metasploit 6.4) mène un vrai échange de clés avant
+  d'afficher la version — ajout de `paramiko` (clé RSA en mémoire, toute authentification refusée,
+  20 clients simultanés au plus). Vérifié avec le vrai module.
 - **HTTP** [`build/services/http/server.py`], port 80 (uid `www` 2004) : `http.server`, en-tête
   `Server: Apache/2.4.54`. `/` = accueil « Boutique Réseau » ; `/backup/` = **leurre** (pas de flag) ;
   `/hidden/` **sans** `index.html` → listing activé qui révèle `flag.txt` et `note.txt`.
@@ -124,44 +129,108 @@ docker build -t ctf-metasploit-lab:0.2.0 build/
 
 ## Architecture cible (rappel)
 
-| Service | Port | Modules MSF visés | Flag |
+| Service | Port | Modules MSF visés | Challenges |
 |---|---|---|---|
-| FTP | 21 (+6200) | `auxiliary/scanner/ftp/ftp_version`, `.../ftp/anonymous`, `exploit/unix/ftp/vsftpd_234_backdoor` | dynamiques, `0400 ftp:ftp` : anonyme + home |
-| SSH | 22 | `auxiliary/scanner/ssh/ssh_version` | réponse (version) |
-| HTTP | 80 | `auxiliary/scanner/http/http_version`, `dir_scanner` | dynamique, `0400 www:www` (`/hidden/`) |
-| IRC | 6667 | recon IRC, `exploit/unix/irc/unreal_ircd_3281_backdoor` | dynamique, `0400 irc:irc` (home) |
-| MySQL | 3306 | `.../mysql/mysql_version`, `mysql_login`, `admin/mysql/mysql_enum`, `mysql_sql` | dynamique (table `boutique.secrets`) |
+| FTP | 21 (+6200) | `ftp_version`, `ftp_anonymous`, `exploit/unix/ftp/vsftpd_234_backdoor` | `ftp-anonymous` (dynamique), `vsftpd-module` (réponse), `vsftpd-234` (dynamique) |
+| SSH | 22 | `auxiliary/scanner/ssh/ssh_version` | `ssh-version` (réponse) |
+| HTTP | 80 | `http_version`, `dir_scanner` | `http-version` (réponse), `http-hidden` (dynamique) |
+| IRC | 6667 | recon IRC, `exploit/unix/irc/unreal_ircd_3281_backdoor` | `irc-module` (réponse), `unrealircd` (dynamique) |
+| MySQL | 3306 | `mysql_login`, `admin/mysql/mysql_sql` | `mysql-module` (réponse), `mysql` (dynamique, table `boutique.secrets`) |
+| (tous) | — | `portscan/tcp`, `shell_to_meterpreter` | `portscan` (QCM), `shell-to-meterpreter` (réponse) |
 
 ## Reste à faire
 
 ### Étape 5 — Injection multi-flags (chemin B) — **faite** (voir « Flags » plus haut)
 
-### Étape 6 — `set.yml` + ~12 `challenge.yml` / READMEs — **Sonnet 5.5 / medium**
+### Étape 6 — `set.yml` + 12 `challenge.yml` / READMEs — **faite**
 
-- `set.yml` : box `ctf-metasploit` sur `ctf-metasploit-lab:0.2.0`, service `main`, env
-  `{ FLAG: "{{ flag }}", ATELIER_FLAGS: "{{ flags_json }}" }`. Challenges dynamiques avec les **id du
-  tableau « Flags »** (préfixes libres, sauf vsftpd : `ESNA_metasploit_vsftpd_`). **Reproduire la liste des tmpfs + `read_only` +
-  `no-new-privileges`** au format set.yml : `read_only: true`, `no_new_privileges: true`,
-  `tmpfs: [{path: /tmp, size: 16m, mode: "1777"}, {path: /run/mysqld, uid: 2005, gid: 2005},
-  {path: /var/lib/mysql, size: 256m, uid: 2005, gid: 2005, mode: "0700"}, …]` (**mode entre guillemets**). Pas de port publié. Route HTTP Traefik
-  facultative. Garder `legacy.cfg`. **Réconcilier** `challenge-vsftpd-234/docker-compose.yml` (qui build
-  encore l'ancienne image mono-service) avec la nouvelle image unique.
-- Challenges (format plateforme : `challenge.yml` + `README.fr.md` + `README.en.md`, `box: ctf-metasploit`,
-  READMEs courts) selon N1→N5. Flags « réponse » (chaînes exactes, **à vérifier sur une install
-  Metasploit de référence, ne rien inventer**) : `vsFTPd 2.3.4`, `OpenSSH 7.2p2`, `Apache/2.4.54`,
-  `UnrealIRCd 3.2.8.1`, `exploit/unix/ftp/vsftpd_234_backdoor`, `exploit/unix/irc/unreal_ircd_3281_backdoor`.
-  ⚠️ L'émulateur IRC annonce la chaîne `Unreal3.2.8.1` : **vérifier ce que `nmap -sV` et les modules en
-  déduisent** avant de figer la réponse attendue. Documenter une charge utile qui marche
-  (`cmd/unix/reverse_python`, Python présent ; `LHOST eth0`), comme le README vsftpd existant.
+- `set.yml` : box `ctf-metasploit` sur `ctf-metasploit-lab:0.2.0`, service `main`, `http: {port: 80,
+  route: path}`, env `{ FLAG: "{{ flag }}", ATELIER_FLAGS: "{{ flags_json }}" }`, `read_only: true`,
+  `no_new_privileges: true`, la liste de 7 `tmpfs` (modes entre guillemets). `legacy.cfg` gardé. L'ancien
+  `docker-compose.yml` racine (image mono-service `ctf-metasploit-vsftpd`, périmée) **supprimé** :
+  `build/docker-compose.yml` est le seul compose de dev, à jour.
+- **12 challenges** (`challenge-<nom>/{challenge.yml,README.fr.md,README.en.md}`, tous `box:
+  ctf-metasploit`, `category: TrainingMetasploit`), ordre croissant par `order` (10 à 120) :
+  reconnaissance (`ssh-version`, `http-version` — réponse, `portscan` — QCM multi-réponses) ; FTP
+  (`ftp-anonymous` — dynamique, `vsftpd-module` — chemin de module, `vsftpd-234` — existant, dynamique) ;
+  HTTP (`http-hidden` — dynamique, fusion `/hidden/`+`/backup/`) ; IRC (`irc-module` — chemin de module,
+  `unrealircd` — dynamique) ; MySQL (`mysql-module` — chemin de module, `mysql` — dynamique) ;
+  post-exploitation (`shell-to-meterpreter` — chemin de module `post/multi/manage/shell_to_meterpreter`,
+  remplace le N5 jugé irréalisable). `challenge-vsftpd-234/challenge.yml` **inchangé** (id, flag), `order`
+  seul mis à jour (60).
+- **Toutes les réponses « à taper » et tous les modules vérifiés contre la vraie cible, avec le vrai
+  `msfconsole` de `tools/ctf-debian-xterm:latest`** (pas de valeur inventée) :
+  - `nmap -sV` : `vsftpd 2.3.4` (21), `OpenSSH 7.2p2 Ubuntu 4ubuntu2.10` (22), `Apache httpd 2.4.54` (80),
+    `MySQL 5.5.5-10.11.19-MariaDB…` (3306), **`UnrealIRCd` sans numéro de version** (6667, confirmé — la
+    hint du challenge `irc-module` le signale).
+  - `auxiliary/scanner/ssh/ssh_version` → `OpenSSH 7.2p2` ; `auxiliary/scanner/http/http_version` →
+    `Apache/2.4.54` (réponses attendues = sortie exacte du module).
+  - `auxiliary/scanner/portscan/tcp` (1-10000) → 21, 22, 80, 3306, 6667 ouverts (6200 fermé tant que la
+    porte dérobée n'est pas déclenchée : cohérent avec le QCM).
+  - `auxiliary/scanner/ftp/ftp_anonymous` (renommé depuis `.../ftp/anonymous`, Metasploit redirige) +
+    `ftp -n` → flag FTP anonyme lu.
+  - `search vsftpd`/`search unrealircd` → chemins de module confirmés tels qu'écrits dans les
+    `challenge.yml`.
+  - `exploit/unix/ftp/vsftpd_234_backdoor` et `exploit/unix/irc/unreal_ircd_3281_backdoor`, les deux avec
+    `PAYLOAD cmd/unix/reverse_python` + `LHOST eth0` → shell, flag lu dans le dossier personnel.
+  - `auxiliary/scanner/mysql/mysql_login` (admin/password) puis `auxiliary/admin/mysql/mysql_sql` →
+    flag + leurre (`api_key_paiement`) lus dans `boutique.secrets`.
+  - `post/multi/manage/shell_to_meterpreter` (`PLATFORM_OVERRIDE python`, `PAYLOAD_OVERRIDE
+    python/meterpreter/reverse_tcp`) sur le shell vsftpd → session Meterpreter Python. Sur IRC, encore
+    plus direct : le payload `cmd/unix/python/meterpreter/reverse_tcp` donne Meterpreter **dès
+    l'exploit**, `sysinfo`/`getuid`/lecture du flag confirmés en session.
+  - `post/linux/gather/enum_network`, `post/linux/gather/checkvm` tournent mais signalent une plate-forme
+    incompatible (`unix` au lieu de `linux` détecté par Meterpreter Python) — pas utilisés dans les
+    énoncés, à noter si un futur module post-exploitation est ajouté.
+- Pipeline flags vérifié de bout en bout **sans Docker** (`box_plan`/`box_flags`/`render_env` sur le vrai
+  `challs/`, puis `InstanceCreate.model_validate` côté agent) : les 5 id dynamiques résolus correspondent
+  exactement aux `FILE_SLOTS`/`SQL_ID` du superviseur.
+- `sync_challenges` sur le vrai `challs/` : 123 créés, 0 erreur (était 112 ; test de non-régression
+  `test_sync_real_challs` mis à jour : 17 + 106).
 
-### Étape 7 — Tests + documentation — **Sonnet 5.5 / medium**
+### Étape 7 — Tests + documentation — **faite**
 
-- Suite `tests/` qui démarre le conteneur et teste **réellement** chaque protocole (bannières, RETR
-  anonyme, `/hidden/`, requête MySQL aboutie, les deux portes dérobées, la cloison par UID). S'inspirer
-  des sondes de dev.
-- Checklist de commandes `msfconsole -q -x` à exécuter depuis le xterm/Kali. **Metasploit absent du dev :
-  ne pas marquer PASS un test non exécuté**, indiquer « à valider manuellement ».
-- README à jour + guide étudiant **sans dévoiler les flags**.
+- **`tests/` (pytest, `docker` + `pytest` déjà installés globalement, pas de venv dédié, même convention
+  que `tools/cfg2yml/tests`)** : démarre la vraie cible (mêmes contraintes `read_only`/tmpfs/
+  `no-new-privileges` que `build/docker-compose.yml`) + un petit conteneur compagnon sur le même réseau
+  Docker (`conftest.py`), et teste réellement chaque protocole. **28 tests, stables sur 3 exécutions** :
+  `test_ftp.py` (bannière, anonyme LIST/RETR + anti-remontée d'arborescence, porte dérobée bind-shell
+  6200 + UID + cloison + `/proc/*/environ`), `test_http.py` (en-tête, `/backup/` leurre, `/hidden/` +
+  flag), `test_irc.py` (VERSION, porte dérobée sans enregistrement préalable + UID + cloison, via un
+  fichier-marqueur relu en root — la porte dérobée n'a pas de canal de sortie), `test_mysql.py` (login,
+  mot de passe refusé, table `secrets`, pas de privilège `FILE`), `test_isolation.py` (lecture seule,
+  aucun setuid, UID distincts), `test_fallback.py` (non-régression étape 5 : repli `FLAG` seul).
+  - ⚠️ **Piège rencontré** : `cap_drop=["ALL"]` sur la cible (par analogie avec le relais de l'agent) casse
+    le démarrage — `PermissionError` sur `/opt/mysql-seed` : même root a besoin de `CAP_DAC_OVERRIDE`/
+    `CAP_CHOWN`/`CAP_NET_BIND_SERVICE` pour `plant_flags`/`seed_dir` et les ports < 1024. Les capacités par
+    défaut sont gardées, conforme à la spec §6.1 (seul le relais TCP, pas un challenge, perd ses capacités).
+  - ⚠️ **FTP passif injoignable depuis l'hôte Windows via un port publié** : `PASV` annonce l'IP de la
+    cible *sur le réseau Docker*, pas `127.0.0.1` — NAT classique. Résolu avec le conteneur compagnon
+    (`Target.prober`, même image, `sleep infinity`) : LIST/RETR s'exécutent depuis lui, en `exec_run`.
+  - ⚠️ **Lignes IRC coalescées** : les deux `NOTICE AUTH` d'accueil arrivent parfois dans le même paquet
+    TCP ; lire ligne par ligne (`recvline` appelé deux fois) en perd une par intermittence. Corrigé en
+    accumulant jusqu'à deux lignes avant de continuer (`irc_connect`), comme le faisait déjà
+    `irc_register` pour les trois lignes de bienvenue.
+- **`tests/msfconsole-checklist.md`** : commandes par module, **toutes exécutées** contre la cible avec le
+  vrai `msfconsole` de `tools/ctf-debian-xterm:latest` (disponible en dev cette fois, contrairement à
+  l'hypothèse de départ de cette section) — pas de « à valider manuellement » pour un résultat déjà
+  observé. Inclut les deux surprises déjà notées à l'étape 6 (SSH : vrai échange de clés avec
+  `ssh_version` ; IRC : pas de numéro de version via `nmap -sV`) et une troisième : `shell_to_meterpreter`
+  a besoin de `PLATFORM_OVERRIDE python`/`PAYLOAD_OVERRIDE python/meterpreter/reverse_tcp` (sinon tente
+  une évolution Linux native qui échoue silencieusement plus tard sur les modules post-Linux).
+- **`tests/README.md`** : comment lancer la suite, tableau fichier → ce qu'il couvre.
+- Guide étudiant : déjà à jour depuis l'étape 6 (`README.fr.md`/`README.en.md` du jeu), vérifié qu'aucun
+  flag n'y apparaît (seulement des préfixes et des exemples de commandes).
+- Non-régression : suites `platform/web` (176) et `platform/agent` (25) toujours vertes.
+
+## Suite (hors code, pas de travail identifié ici)
+
+- Validation en conditions de prod (OVH, Traefik v3, DNS-01) : voir `docs/specs.md` §10.1, hors périmètre
+  de cet atelier spécifiquement.
+- Si une mise à jour de l'image `ctf-debian-xterm` (nouvelle version de Metasploit) casse un module cité
+  ici, rejouer `tests/msfconsole-checklist.md` et mettre à jour les réponses « à taper » si un format de
+  sortie a changé — ça s'est déjà produit deux fois pendant cet atelier (`ftp/anonymous` renommé, SSH
+  nécessitant un vrai échange de clés).
 
 ## Conventions (rappel)
 
@@ -170,5 +239,6 @@ docker build -t ctf-metasploit-lab:0.2.0 build/
 - Images Docker : tags figés, pas de `latest`.
 - Scripts bash / fichiers lus dans les conteneurs : fins de ligne **LF** (vérifié sur `build/`).
 - Pas de secrets commités. Commits et PR **seulement sur demande**, sur la branche dédiée.
-- Modèle : **Opus 5.5 / high** pour l'étape 5 (sécurité) ; **Sonnet 5.5 / medium** pour 6-7 (contenu
-  courant). Signaler en une ligne, avant de commencer, si le modèle actif diffère.
+- Modèle : **Opus 5.5 / high** pour les étapes 5 (sécurité) et l'ajout `read_only`/`tmpfs` à l'agent
+  (déjà faites) ; **Sonnet 5.5 / medium** pour 6 (fait) et 7 (reste à faire — contenu courant). Signaler
+  en une ligne, avant de commencer, si le modèle actif diffère.

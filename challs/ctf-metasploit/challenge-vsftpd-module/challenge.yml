@@ -1,0 +1,13 @@
+id: ctf-metasploit-vsftpd-module
+title: { fr: "Trouver le module vsftpd", en: "Find the vsftpd module" }
+category: TrainingMetasploit
+points: 5
+visibility: public
+order: 50
+validation:
+  type: flag
+  flag: "exploit/unix/ftp/vsftpd_234_backdoor"
+  max_attempts: null
+hints:
+  - { fr: "`search vsftpd 2.3.4` dans msfconsole.", en: "`search vsftpd 2.3.4` in msfconsole." }
+box: ctf-metasploit

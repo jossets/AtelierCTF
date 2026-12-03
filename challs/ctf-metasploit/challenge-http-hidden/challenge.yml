@@ -1,0 +1,17 @@
+id: ctf-metasploit-http-hidden
+title: { fr: "Dossier caché sur le serveur web", en: "Hidden folder on the web server" }
+category: TrainingMetasploit
+points: 15
+visibility: public
+order: 70
+validation:
+  type: flag
+  dynamic: true
+  prefix: ESNA_metasploit_http_hidden_
+  max_attempts: null
+hints:
+  - { fr: "`auxiliary/scanner/http/dir_scanner` essaie des noms de dossiers courants. L'un d'eux existe vraiment ; un autre est un leurre.",
+      en: "`auxiliary/scanner/http/dir_scanner` tries common folder names. One of them really exists; another is a decoy." }
+  - { fr: "Un dossier web sans `index.html` affiche le contenu du dossier : le flag est dans un des fichiers listés.",
+      en: "A web folder without an `index.html` shows a directory listing: the flag is in one of the listed files." }
+box: ctf-metasploit

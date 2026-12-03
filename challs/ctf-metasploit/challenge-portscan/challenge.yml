@@ -1,0 +1,21 @@
+id: ctf-metasploit-portscan
+title: { fr: "Quels services répondent ?", en: "Which services respond?" }
+category: TrainingMetasploit
+points: 5
+visibility: public
+order: 30
+validation:
+  type: qcm
+  choices:
+    - { text: "FTP (21)", correct: true }
+    - { text: "SSH (22)", correct: true }
+    - { text: "HTTP (80)", correct: true }
+    - { text: "MySQL (3306)", correct: true }
+    - { text: "IRC (6667)", correct: true }
+    - { text: "Telnet (23)", correct: false }
+    - { text: "SMB (445)", correct: false }
+    - { text: "RDP (3389)", correct: false }
+hints:
+  - { fr: "`auxiliary/scanner/portscan/tcp` balaie une plage de ports ; une seule exécution suffit pour toute l'instance.",
+      en: "`auxiliary/scanner/portscan/tcp` scans a range of ports; a single run covers the whole instance." }
+box: ctf-metasploit

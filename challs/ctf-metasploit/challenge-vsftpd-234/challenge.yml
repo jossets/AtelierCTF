@@ -3,7 +3,7 @@ title: { fr: "vsFTPd 2.3.4", en: "vsFTPd 2.3.4" }
 category: TrainingMetasploit
 points: 20
 visibility: public
-order: 20
+order: 60
 validation:
   type: flag
   dynamic: true

@@ -12,6 +12,9 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends tini mariadb-server mariadb-client procps \
  && rm -rf /var/lib/apt/lists/*
 
+# Protocole SSH de l'émulateur (échange de clés exigé par auxiliary/scanner/ssh/ssh_version).
+RUN pip install --no-cache-dir --disable-pip-version-check paramiko==3.5.1
+
 # Un UID par service (le paquet Debian a déjà créé « mysql », et l'image de base contient « irc ») :
 # ftp 2000, irc 2001, www 2004, mysql 2005, ssh 2006. ftp et irc ont un shell (portes dérobées), les autres non.
 RUN set -eu; \

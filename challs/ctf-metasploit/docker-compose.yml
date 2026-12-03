@@ -1,6 +1,0 @@
-version: "3"
-
-services:
-  ctf-metasploit-vsftpd:
-    build: build/.
-    image: ctf-metasploit-vsftpd

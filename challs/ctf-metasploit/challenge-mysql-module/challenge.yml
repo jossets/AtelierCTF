@@ -1,0 +1,14 @@
+id: ctf-metasploit-mysql-module
+title: { fr: "Trouver un mot de passe MySQL faible", en: "Find a weak MySQL password" }
+category: TrainingMetasploit
+points: 5
+visibility: public
+order: 100
+validation:
+  type: flag
+  flag: "auxiliary/scanner/mysql/mysql_login"
+  max_attempts: null
+hints:
+  - { fr: "`search mysql login` dans msfconsole. Essayez le compte `admin` avec un mot de passe parmi les plus courants.",
+      en: "`search mysql login` in msfconsole. Try the `admin` account with one of the most common passwords." }
+box: ctf-metasploit

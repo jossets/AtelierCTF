@@ -75,5 +75,5 @@ def test_read_readme_fallback_and_confinement(tmp_path):
 def test_sync_real_challs(session, challs_dir):
     r = sync_challenges(session, challs_dir)
     assert r.errors == []
-    assert r.created == 17 + 95
-    assert sync_challenges(session, challs_dir).unchanged == 17 + 95
+    assert r.created == 17 + 106   # ctf-metasploit étape 6 : 11 nouveaux challenges (set inchangé)
+    assert sync_challenges(session, challs_dir).unchanged == 17 + 106
